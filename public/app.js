@@ -214,6 +214,18 @@
 
   function renderTabs() {
     const tabs = $('subjectTabs');
+    let slider = tabs.querySelector('.subject-slider');
+    const existingButtons = tabs.querySelectorAll('.subject-tab');
+    if (existingButtons.length === categories.length && slider) {
+      existingButtons.forEach((button, idx) => {
+        const category = categories[idx];
+        const isActive = category === activeCategory && activeGroupMode !== 'playlists';
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+      requestAnimationFrame(positionSubjectSlider);
+      return;
+    }
     tabs.innerHTML = '<span class="subject-slider" aria-hidden="true"></span>';
     categories.forEach(category => {
       const list = videos.filter(v => (v.category || 'Uncategorized') === category);
@@ -308,9 +320,23 @@
     return btn;
   }
 
+  function positionCourseSlider() {
+    const host = $('courseList');
+    if (!host) return;
+    const slider = host.querySelector('.course-slider');
+    const activeItem = host.querySelector('.video-item.active');
+    if (!slider || !activeItem) {
+      if (slider) slider.style.opacity = '0';
+      return;
+    }
+    slider.style.opacity = '1';
+    slider.style.height = `${activeItem.offsetHeight}px`;
+    slider.style.transform = `translateY(${activeItem.offsetTop}px)`;
+  }
+
   function renderList() {
     const host = $('courseList');
-    host.innerHTML = '';
+    host.innerHTML = '<div class="course-slider" aria-hidden="true"></div>';
     const items = getVisibleList();
     renderPlaylistBar();
 

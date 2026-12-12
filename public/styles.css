@@ -3042,3 +3042,70 @@ body:not(.feat-transcript) [data-feature="transcript"] { display: none !importan
 .subject-mini-bar {
   display: none !important;
 }
+
+
+/* =========================================================
+   Dark Blue Theme, Light Progress Color, & Recording Slider
+   ========================================================= */
+:root:not([data-theme="light"]) {
+  --bg-deep: #060b16;
+  --bg-mid: #0a1428;
+  --bg-plum: #0e1d3a;
+  --glass: rgba(12, 22, 44, 0.62);
+  --glass-strong: rgba(14, 26, 52, 0.82);
+  --glass-card: rgba(16, 30, 58, 0.56);
+}
+
+:root:not([data-theme="light"]) .orb-1 {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.34), transparent 70%);
+}
+:root:not([data-theme="light"]) .orb-2 {
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.24), transparent 70%);
+}
+
+:root:not([data-theme="light"]) .sidebar {
+  background: linear-gradient(165deg, rgba(30, 64, 175, 0.16) 0%, rgba(10, 20, 42, 0.7) 52%, rgba(14, 165, 233, 0.1) 100%) !important;
+}
+
+/* Light mode overall progress percentage visibility */
+:root[data-theme="light"] #overallPercent {
+  color: var(--accent) !important;
+}
+
+/* Subject slider using website's Apple-glass accent color */
+.subject-slider,
+:root[data-theme="light"] .subject-slider {
+  background: var(--accent-vivid) !important;
+  box-shadow: 0 4px 14px rgba(10, 132, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+}
+
+/* Course list overflow clip (fixes hover shadow sticking out) & vertical recording slider */
+.course-list {
+  position: relative !important;
+  overflow-x: hidden !important;
+}
+
+.course-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  background: var(--accent-soft);
+  border: 1px solid rgba(56, 152, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 14px rgba(10, 132, 255, 0.18);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  z-index: 0;
+}
+
+.video-item {
+  position: relative;
+  z-index: 1;
+}
+
+.video-item.active {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
