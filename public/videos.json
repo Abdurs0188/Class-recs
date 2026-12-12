@@ -9,6 +9,15 @@
   ],
   "videos": [
     {
+      "id": "139749",
+      "title": "Fiqh Class",
+      "description": "Understanding Key Principles of Islamic Jurisprudence in Fiqh Class.",
+      "date": "Saturday, December 12, 2026",
+      "durationMinutes": 91,
+      "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=139749&rtype=presentation",
+      "category": "Fiqh Class"
+    },
+    {
       "id": "139726",
       "title": "Lugha Class",
       "description": "Understanding Key Grammar Rules in the Arabic Language.",
@@ -1124,5 +1133,6 @@
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=119730&rtype=presentation",
       "category": "Sarf Class"
     }
-  ]
+  ],
+  "lastSyncedAt": "2026-12-12T16:28:42.909Z"
 }
