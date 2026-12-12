@@ -199,7 +199,7 @@
   let lastSubjectSlider = null;
   let lastListSlider = null;
 
-  function positionSubjectSlider(animate = true) {
+  function positionSubjectSlider() {
     const tabs = $('subjectTabs');
     if (!tabs) return;
     const slider = tabs.querySelector('.subject-slider');
@@ -208,29 +208,10 @@
       if (slider) slider.style.opacity = '0';
       return;
     }
-    const nextLeft = Math.max(0, activeBtn.offsetLeft - 4);
-    const nextWidth = activeBtn.offsetWidth;
-
-    if (animate && lastSubjectSlider && (lastSubjectSlider.left !== nextLeft || lastSubjectSlider.width !== nextWidth)) {
-      slider.style.transition = 'none';
-      slider.style.opacity = '1';
-      slider.style.width = `${lastSubjectSlider.width}px`;
-      slider.style.transform = `translateX(${lastSubjectSlider.left}px)`;
-      void slider.offsetWidth;
-      slider.style.transition = '';
-      requestAnimationFrame(() => {
-        slider.style.width = `${nextWidth}px`;
-        slider.style.transform = `translateX(${nextLeft}px)`;
-      });
-    } else {
-      slider.style.transition = 'none';
-      slider.style.opacity = '1';
-      slider.style.width = `${nextWidth}px`;
-      slider.style.transform = `translateX(${nextLeft}px)`;
-      void slider.offsetWidth;
-      slider.style.transition = '';
-    }
-    lastSubjectSlider = { left: nextLeft, width: nextWidth };
+    slider.style.opacity = '1';
+    slider.style.width = `${activeBtn.offsetWidth}px`;
+    slider.style.height = `${activeBtn.offsetHeight}px`;
+    slider.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
   }
 
   function positionListSlider(animate = true) {
@@ -249,21 +230,23 @@
       lastListSlider.groupMode === activeGroupMode;
 
     if (animate && sameContext && (lastListSlider.top !== nextTop || lastListSlider.height !== nextHeight)) {
+      const distance = Math.abs(nextTop - lastListSlider.top);
+      const durationMs = Math.min(620, Math.max(240, Math.round(220 + distance * 0.45)));
       slider.style.transition = 'none';
       slider.style.opacity = '1';
       slider.style.height = `${lastListSlider.height}px`;
-      slider.style.transform = `translateY(${lastListSlider.top}px)`;
+      slider.style.transform = `translate3d(0, ${lastListSlider.top}px, 0)`;
       void slider.offsetHeight;
-      slider.style.transition = '';
+      slider.style.transition = `transform ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1), height ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease`;
       requestAnimationFrame(() => {
         slider.style.height = `${nextHeight}px`;
-        slider.style.transform = `translateY(${nextTop}px)`;
+        slider.style.transform = `translate3d(0, ${nextTop}px, 0)`;
       });
     } else {
       slider.style.transition = 'none';
       slider.style.opacity = '1';
       slider.style.height = `${nextHeight}px`;
-      slider.style.transform = `translateY(${nextTop}px)`;
+      slider.style.transform = `translate3d(0, ${nextTop}px, 0)`;
       void slider.offsetHeight;
       slider.style.transition = '';
     }
@@ -281,18 +264,29 @@
     }
     const sidebarTop = sidebar.getBoundingClientRect().top + window.scrollY;
     const notesBottom = notesCard.getBoundingClientRect().bottom + window.scrollY;
-    const target = Math.max(420, Math.round(notesBottom - sidebarTop));
+    const target = Math.max(420, Math.round(notesBottom - sidebarTop) + 284);
     sidebar.style.height = `${target}px`;
   }
 
   window.addEventListener('resize', () => {
-    positionSubjectSlider(false);
+    positionSubjectSlider();
     positionListSlider(false);
     syncSidebarHeight();
   });
 
   function renderTabs() {
     const tabs = $('subjectTabs');
+    const existingBtns = tabs.querySelectorAll('.subject-tab');
+    if (existingBtns.length === categories.length && tabs.querySelector('.subject-slider')) {
+      existingBtns.forEach((btn, idx) => {
+        const category = categories[idx];
+        const isActive = category === activeCategory && activeGroupMode !== 'playlists';
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+      requestAnimationFrame(positionSubjectSlider);
+      return;
+    }
     tabs.innerHTML = '<span class="subject-slider" aria-hidden="true"></span>';
     categories.forEach(category => {
       const list = videos.filter(v => (v.category || 'Uncategorized') === category);
@@ -325,7 +319,7 @@
       });
       tabs.appendChild(button);
     });
-    positionSubjectSlider(true);
+    requestAnimationFrame(positionSubjectSlider);
   }
 
   function renderPlaylistBar() {
