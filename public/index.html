@@ -191,11 +191,8 @@
               <button type="button" class="chip-action" id="shareLessonBtn" title="Copy direct link to this recording">
                 🔗 Share
               </button>
-              <button type="button" class="chip-action transcribe-chip" id="openTranscriberBtn" title="Open bilingual English + Arabic class transcriber (C)">
+              <button type="button" class="chip-action transcribe-chip" id="openTranscriberBtn" data-feature="transcript" title="Open bilingual English + Arabic class transcriber (C)">
                 🎙 Transcribe
-              </button>
-              <button type="button" class="chip-action ai-chip" id="askAiAboutLessonBtn" title="Explain this lesson with Arabic AI">
-                ✦ AI Explain
               </button>
             </div>
           </div>
@@ -233,7 +230,7 @@
           </div>
 
           <!-- Bilingual Class Transcriber (English + inline Arabic) -->
-          <section class="transcriber-panel glass-card" id="transcriberPanel" aria-label="Bilingual class transcriber">
+          <section class="transcriber-panel glass-card" id="transcriberPanel" data-feature="transcript" aria-label="Bilingual class transcriber">
             <div class="transcriber-header">
               <div class="transcriber-title-group">
                 <h2 class="notes-title">🎙 Class Transcriber</h2>
@@ -730,6 +727,14 @@
 
         <label class="setting-row">
           <div class="setting-info">
+            <span class="setting-name">Class Transcriber</span>
+            <span class="setting-desc">Show the Transcribe button and transcriber panel</span>
+          </div>
+          <input type="checkbox" class="apple-switch" data-setting="transcript">
+        </label>
+
+        <label class="setting-row">
+          <div class="setting-info">
             <span class="setting-name">Feedback &amp; Shortcuts</span>
             <span class="setting-desc">Show Feedback and Keyboard Shortcuts buttons</span>
           </div>
@@ -754,8 +759,8 @@
   <script src="transcriber.js"></script>
   <script>
     (function () {
-      var KEY = 'mahad-ui-settings-v1';
-      var DEFAULTS = { 'arabic-ai': false, timer: false, stats: false, filters: false, sync: false, feedback: false };
+      var KEY = 'mahad-ui-settings-v2';
+      var DEFAULTS = { 'arabic-ai': false, timer: true, stats: false, filters: false, sync: false, transcript: false, feedback: false };
       function load() {
         try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || '{}')); }
         catch (_) { return Object.assign({}, DEFAULTS); }
