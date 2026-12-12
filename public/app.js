@@ -196,7 +196,10 @@
     return list;
   }
 
-  function positionSubjectSlider() {
+  let lastSubjectSlider = null;
+  let lastListSlider = null;
+
+  function positionSubjectSlider(animate = true) {
     const tabs = $('subjectTabs');
     if (!tabs) return;
     const slider = tabs.querySelector('.subject-slider');
@@ -205,27 +208,91 @@
       if (slider) slider.style.opacity = '0';
       return;
     }
-    slider.style.opacity = '1';
-    slider.style.width = `${activeBtn.offsetWidth}px`;
-    slider.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+    const nextLeft = Math.max(0, activeBtn.offsetLeft - 4);
+    const nextWidth = activeBtn.offsetWidth;
+
+    if (animate && lastSubjectSlider && (lastSubjectSlider.left !== nextLeft || lastSubjectSlider.width !== nextWidth)) {
+      slider.style.transition = 'none';
+      slider.style.opacity = '1';
+      slider.style.width = `${lastSubjectSlider.width}px`;
+      slider.style.transform = `translateX(${lastSubjectSlider.left}px)`;
+      void slider.offsetWidth;
+      slider.style.transition = '';
+      requestAnimationFrame(() => {
+        slider.style.width = `${nextWidth}px`;
+        slider.style.transform = `translateX(${nextLeft}px)`;
+      });
+    } else {
+      slider.style.transition = 'none';
+      slider.style.opacity = '1';
+      slider.style.width = `${nextWidth}px`;
+      slider.style.transform = `translateX(${nextLeft}px)`;
+      void slider.offsetWidth;
+      slider.style.transition = '';
+    }
+    lastSubjectSlider = { left: nextLeft, width: nextWidth };
   }
 
-  window.addEventListener('resize', positionSubjectSlider);
+  function positionListSlider(animate = true) {
+    const host = $('courseList');
+    if (!host) return;
+    const slider = host.querySelector('.list-slider');
+    const activeBtn = host.querySelector('.video-item.active');
+    if (!slider || !activeBtn) {
+      if (slider) slider.style.opacity = '0';
+      return;
+    }
+    const nextTop = activeBtn.offsetTop;
+    const nextHeight = activeBtn.offsetHeight;
+    const sameContext = lastListSlider &&
+      lastListSlider.category === activeCategory &&
+      lastListSlider.groupMode === activeGroupMode;
+
+    if (animate && sameContext && (lastListSlider.top !== nextTop || lastListSlider.height !== nextHeight)) {
+      slider.style.transition = 'none';
+      slider.style.opacity = '1';
+      slider.style.height = `${lastListSlider.height}px`;
+      slider.style.transform = `translateY(${lastListSlider.top}px)`;
+      void slider.offsetHeight;
+      slider.style.transition = '';
+      requestAnimationFrame(() => {
+        slider.style.height = `${nextHeight}px`;
+        slider.style.transform = `translateY(${nextTop}px)`;
+      });
+    } else {
+      slider.style.transition = 'none';
+      slider.style.opacity = '1';
+      slider.style.height = `${nextHeight}px`;
+      slider.style.transform = `translateY(${nextTop}px)`;
+      void slider.offsetHeight;
+      slider.style.transition = '';
+    }
+    lastListSlider = { top: nextTop, height: nextHeight, category: activeCategory, groupMode: activeGroupMode };
+  }
+
+  function syncSidebarHeight() {
+    const sidebar = $('sidebar');
+    const notesCard = document.querySelector('.notes-card');
+    const shell = $('appShell');
+    if (!sidebar || !notesCard) return;
+    if (window.innerWidth <= 960 || shell?.classList.contains('theater')) {
+      sidebar.style.height = '';
+      return;
+    }
+    const sidebarTop = sidebar.getBoundingClientRect().top + window.scrollY;
+    const notesBottom = notesCard.getBoundingClientRect().bottom + window.scrollY;
+    const target = Math.max(420, Math.round(notesBottom - sidebarTop));
+    sidebar.style.height = `${target}px`;
+  }
+
+  window.addEventListener('resize', () => {
+    positionSubjectSlider(false);
+    positionListSlider(false);
+    syncSidebarHeight();
+  });
 
   function renderTabs() {
     const tabs = $('subjectTabs');
-    let slider = tabs.querySelector('.subject-slider');
-    const existingButtons = tabs.querySelectorAll('.subject-tab');
-    if (existingButtons.length === categories.length && slider) {
-      existingButtons.forEach((button, idx) => {
-        const category = categories[idx];
-        const isActive = category === activeCategory && activeGroupMode !== 'playlists';
-        button.classList.toggle('active', isActive);
-        button.setAttribute('aria-pressed', String(isActive));
-      });
-      requestAnimationFrame(positionSubjectSlider);
-      return;
-    }
     tabs.innerHTML = '<span class="subject-slider" aria-hidden="true"></span>';
     categories.forEach(category => {
       const list = videos.filter(v => (v.category || 'Uncategorized') === category);
@@ -258,7 +325,7 @@
       });
       tabs.appendChild(button);
     });
-    requestAnimationFrame(positionSubjectSlider);
+    positionSubjectSlider(true);
   }
 
   function renderPlaylistBar() {
@@ -298,45 +365,33 @@
       </span>
       <span class="item-badges">${badges}</span>
     `;
-    btn.title = `${dateLabel}${video.title ? ' — ' + video.title : ''}`;
     const stateEl = btn.querySelector('.item-state');
     if (stateEl) {
-      stateEl.title = isCompleted ? 'Mark as unwatched' : 'Mark as completed';
+      stateEl.setAttribute('aria-label', isCompleted ? 'Mark as unwatched' : 'Mark as completed');
       stateEl.addEventListener('click', (e) => {
         e.stopPropagation();
         const next = !completed[video.id];
-        if (next) completed[video.id] = Date.now();
-        else delete completed[video.id];
-        saveJson(STORAGE_KEYS.completed, completed);
-        if (selectedId === video.id) {
+        if (next) {
+          completed[video.id] = true;
+          touchStudyStreak();
+          showToast('Marked completed ✓');
+        } else {
+          delete completed[video.id];
+        }
+        writeJSON(KEYS.completed, completed);
+        if (String(selectedId) === String(video.id)) {
           $('completeCheckbox').checked = next;
         }
-        renderSubjects();
         renderList();
-        renderProgress();
       });
     }
     btn.addEventListener('click', () => selectVideo(video.id));
     return btn;
   }
 
-  function positionCourseSlider() {
-    const host = $('courseList');
-    if (!host) return;
-    const slider = host.querySelector('.course-slider');
-    const activeItem = host.querySelector('.video-item.active');
-    if (!slider || !activeItem) {
-      if (slider) slider.style.opacity = '0';
-      return;
-    }
-    slider.style.opacity = '1';
-    slider.style.height = `${activeItem.offsetHeight}px`;
-    slider.style.transform = `translateY(${activeItem.offsetTop}px)`;
-  }
-
   function renderList() {
     const host = $('courseList');
-    host.innerHTML = '<div class="course-slider" aria-hidden="true"></div>';
+    host.innerHTML = '<span class="list-slider" aria-hidden="true"></span>';
     const items = getVisibleList();
     renderPlaylistBar();
 
@@ -369,6 +424,8 @@
 
     renderTabs();
     updateProgress();
+    positionListSlider(true);
+    syncSidebarHeight();
   }
 
   function updateBookmarkUI(id) {
@@ -1025,7 +1082,7 @@
     }
     if (themeToggleIcon) themeToggleIcon.textContent = isLight ? '🌙' : '☀';
     if (themeToggleLabel) themeToggleLabel.textContent = isLight ? 'Dark' : 'Light';
-    if (themeColorMeta) themeColorMeta.setAttribute('content', isLight ? '#f7f4ee' : '#0d0a1a');
+    if (themeColorMeta) themeColorMeta.setAttribute('content', isLight ? '#e8eef5' : '#070d1a');
     if (persist) {
       try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (_) {}
     }
@@ -1197,6 +1254,14 @@
     showToast
   };
 
+  if (typeof ResizeObserver !== 'undefined') {
+    const lessonAreaEl = document.querySelector('.lesson-area');
+    if (lessonAreaEl) {
+      new ResizeObserver(() => syncSidebarHeight()).observe(lessonAreaEl);
+    }
+  }
+
   renderList();
   if (videos.length) selectVideo(selectedId);
+  requestAnimationFrame(syncSidebarHeight);
 })();
