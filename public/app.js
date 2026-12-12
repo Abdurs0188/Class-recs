@@ -270,6 +270,23 @@
       <span class="item-badges">${badges}</span>
     `;
     btn.title = `${dateLabel}${video.title ? ' — ' + video.title : ''}`;
+    const stateEl = btn.querySelector('.item-state');
+    if (stateEl) {
+      stateEl.title = isCompleted ? 'Mark as unwatched' : 'Mark as completed';
+      stateEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = !completed[video.id];
+        if (next) completed[video.id] = Date.now();
+        else delete completed[video.id];
+        saveJson(STORAGE_KEYS.completed, completed);
+        if (selectedId === video.id) {
+          $('completeCheckbox').checked = next;
+        }
+        renderSubjects();
+        renderList();
+        renderProgress();
+      });
+    }
     btn.addEventListener('click', () => selectVideo(video.id));
     return btn;
   }
@@ -356,7 +373,7 @@
     $('lessonMeta').textContent = details.join('  •  ');
     $('lessonDescription').textContent = video.description || '';
     $('recentBadge').hidden = !wasRecent;
-    $('playerFooterTitle').textContent = `${video.category || ''} — ${video.title || 'Selected lesson'}`;
+    $('playerFooterTitle').textContent = video.title || video.category || 'Selected lesson';
     $('externalLink').href = video.url;
     $('placeholderLink').href = video.url;
 

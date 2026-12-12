@@ -2823,3 +2823,135 @@ body:not(.feat-transcript) [data-feature="transcript"] { display: none !importan
     margin: 10px 12px 0 !important;
   }
 }
+
+
+/* =========================================================
+   Sidebar Alignment, Embedded Scrollbars, Glass Subject Pill & Apple Animations
+   ========================================================= */
+.app-shell {
+  align-items: stretch;
+}
+
+.sidebar {
+  position: relative !important;
+  top: auto !important;
+  align-self: stretch !important;
+  height: auto !important;
+  min-height: calc(100vh - 24px);
+  overflow: hidden !important;
+}
+
+.modal-card {
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+  animation: appleModalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-body {
+  overflow-y: auto;
+}
+
+/* Slim embedded scrollbars that stay inside rounded corners */
+.course-list::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+.course-list::-webkit-scrollbar-track,
+.modal-body::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 8px 0;
+}
+.course-list::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+.course-list::-webkit-scrollbar-thumb:hover,
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+
+/* Glassier 2x2 Subject Pill Bar + Smooth Spring Animation */
+.subject-tabs {
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(24px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
+:root[data-theme="light"] .subject-tabs {
+  background: rgba(255, 255, 255, 0.52) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 20px rgba(15, 23, 42, 0.06) !important;
+}
+
+.subject-tab {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.2s ease !important;
+}
+
+.subject-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.09) !important;
+  transform: translateY(-1px);
+}
+
+:root[data-theme="light"] .subject-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+
+.subject-tab.active {
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.82), rgba(56, 152, 255, 0.68)) !important;
+  backdrop-filter: blur(14px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(10, 132, 255, 0.35) !important;
+  transform: scale(1.015);
+}
+
+/* Clickable completion circle in sidebar */
+.video-item .item-state {
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.2s ease,
+              border-color 0.2s ease;
+}
+.video-item .item-state:hover {
+  transform: scale(1.18);
+  border-color: var(--accent);
+}
+
+/* Apple Glass Animations */
+@keyframes appleModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.glass-card,
+.topbar-pill,
+.chip-action,
+.mini-action-btn,
+.video-item {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.22s ease,
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.topbar-pill:active,
+.chip-action:active,
+.mini-action-btn:active,
+.subject-tab:active {
+  transform: scale(0.96) !important;
+}
