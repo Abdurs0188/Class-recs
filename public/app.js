@@ -255,16 +255,16 @@
 
   function syncSidebarHeight() {
     const sidebar = $('sidebar');
-    const notesCard = document.querySelector('.notes-card');
+    const notesPanel = document.querySelector('.notes-panel');
     const shell = $('appShell');
-    if (!sidebar || !notesCard) return;
+    if (!sidebar || !notesPanel) return;
     if (window.innerWidth <= 960 || shell?.classList.contains('theater')) {
       sidebar.style.height = '';
       return;
     }
     const sidebarTop = sidebar.getBoundingClientRect().top + window.scrollY;
-    const notesBottom = notesCard.getBoundingClientRect().bottom + window.scrollY;
-    const target = Math.max(420, Math.round(notesBottom - sidebarTop) + 284);
+    const notesBottom = notesPanel.getBoundingClientRect().bottom + window.scrollY;
+    const target = Math.max(420, Math.round(notesBottom - sidebarTop));
     sidebar.style.height = `${target}px`;
   }
 

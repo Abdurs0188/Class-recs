@@ -2187,8 +2187,25 @@ body:not(.feat-transcript) [data-feature="transcript"] { display: none !importan
   margin: 12px 0 12px 12px !important;
   border: 1px solid var(--line) !important;
   overflow: hidden !important;
+  isolation: isolate;
+  contain: layout paint;
+  transform: translateZ(0);
   background: linear-gradient(165deg, rgba(56, 152, 255, 0.13) 0%, rgba(10, 21, 41, 0.74) 50%, rgba(10, 132, 255, 0.15) 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 44px rgba(2, 6, 18, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(2, 6, 18, 0.36) !important;
+}
+
+.lesson-area {
+  padding-bottom: 12px !important;
+  overflow-x: clip;
+}
+
+.player-card {
+  box-shadow: 0 10px 26px rgba(2, 6, 18, 0.36), 0 0 0 1px var(--line) !important;
+}
+
+.player-frame {
+  isolation: isolate;
+  contain: layout paint;
 }
 
 :root[data-theme="light"] .sidebar {
@@ -2327,6 +2344,7 @@ body:not(.feat-transcript) [data-feature="transcript"] { display: none !importan
 /* Rounded Apple Glass Cards & Embedded Scrollbars */
 .player-card,
 .notes-card,
+.notes-panel,
 .modal-card,
 .login-notice-card,
 .transcriber-panel,
@@ -2416,22 +2434,31 @@ body:not(.feat-transcript) [data-feature="transcript"] { display: none !importan
   z-index: 1;
   min-width: 0;
   border-radius: 16px !important;
-  border: none !important;
+  border: 1px solid rgba(147, 197, 253, 0.16) !important;
   background: transparent !important;
   box-shadow: none !important;
   padding: 8px 10px !important;
   color: var(--muted) !important;
-  transition: color 0.2s ease !important;
+  transition: color 0.2s ease, border-color 0.2s ease !important;
+}
+
+:root[data-theme="light"] .subject-tab {
+  border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
 .subject-tab:hover:not(.active) {
   color: var(--text) !important;
+  border-color: rgba(147, 197, 253, 0.32) !important;
+}
+
+:root[data-theme="light"] .subject-tab:hover:not(.active) {
+  border-color: rgba(0, 122, 255, 0.28) !important;
 }
 
 .subject-tab.active {
   background: transparent !important;
   box-shadow: none !important;
-  border: none !important;
+  border-color: transparent !important;
   color: #ffffff !important;
 }
 
