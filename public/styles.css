@@ -2955,3 +2955,90 @@ body:not(.feat-transcript) [data-feature="transcript"] { display: none !importan
 .subject-tab:active {
   transform: scale(0.96) !important;
 }
+
+
+/* =========================================================
+   Sidebar Sticky Height & Sliding Segmented Subject Pill
+   ========================================================= */
+.sidebar {
+  position: sticky !important;
+  top: 12px !important;
+  align-self: flex-start !important;
+  height: calc(100vh - 24px) !important;
+  min-height: 0 !important;
+}
+
+.subject-tabs {
+  display: inline-flex !important;
+  position: relative !important;
+  width: 100% !important;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  gap: 0 !important;
+}
+
+:root[data-theme="light"] .subject-tabs {
+  background: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+.subject-slider {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  pointer-events: none;
+  background: #1c1f26;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+:root[data-theme="light"] .subject-slider {
+  background: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+}
+
+.subject-tab {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 999px !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 7px 6px !important;
+  transition: color 0.2s ease !important;
+  transform: none !important;
+}
+
+.subject-tab.active {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  color: #ffffff !important;
+  transform: none !important;
+}
+
+.subject-tab-top {
+  justify-content: center !important;
+  gap: 4px;
+}
+
+.subject-tab-name {
+  font-size: 12px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subject-tab-count,
+.subject-mini-bar {
+  display: none !important;
+}

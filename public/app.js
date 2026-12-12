@@ -196,9 +196,25 @@
     return list;
   }
 
+  function positionSubjectSlider() {
+    const tabs = $('subjectTabs');
+    if (!tabs) return;
+    const slider = tabs.querySelector('.subject-slider');
+    const activeBtn = tabs.querySelector('.subject-tab.active');
+    if (!slider || !activeBtn) {
+      if (slider) slider.style.opacity = '0';
+      return;
+    }
+    slider.style.opacity = '1';
+    slider.style.width = `${activeBtn.offsetWidth}px`;
+    slider.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+  }
+
+  window.addEventListener('resize', positionSubjectSlider);
+
   function renderTabs() {
     const tabs = $('subjectTabs');
-    tabs.innerHTML = '';
+    tabs.innerHTML = '<span class="subject-slider" aria-hidden="true"></span>';
     categories.forEach(category => {
       const list = videos.filter(v => (v.category || 'Uncategorized') === category);
       const done = countCompleted(list);
@@ -230,6 +246,7 @@
       });
       tabs.appendChild(button);
     });
+    requestAnimationFrame(positionSubjectSlider);
   }
 
   function renderPlaylistBar() {
