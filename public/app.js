@@ -258,7 +258,7 @@
     const notesPanel = document.querySelector('.notes-panel');
     const shell = $('appShell');
     if (!sidebar || !notesPanel) return;
-    if (window.innerWidth <= 960 || shell?.classList.contains('theater')) {
+    if (window.innerWidth <= 860 || shell?.classList.contains('theater')) {
       sidebar.style.height = '';
       return;
     }

@@ -2180,18 +2180,23 @@ body:not(.feat-transcript) [data-feature="transcript"] { display: none !importan
 }
 
 .sidebar {
-  position: relative !important;
-  top: 0 !important;
-  align-self: flex-start !important;
   border-radius: 26px !important;
-  margin: 12px 0 12px 12px !important;
   border: 1px solid var(--line) !important;
   overflow: hidden !important;
   isolation: isolate;
   contain: layout paint;
-  transform: translateZ(0);
   background: linear-gradient(165deg, rgba(56, 152, 255, 0.13) 0%, rgba(10, 21, 41, 0.74) 50%, rgba(10, 132, 255, 0.15) 100%) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(2, 6, 18, 0.36) !important;
+}
+
+@media (min-width: 861px) {
+  .sidebar {
+    position: relative !important;
+    top: 0 !important;
+    align-self: flex-start !important;
+    margin: 12px 0 12px 12px !important;
+    transform: translateZ(0);
+  }
 }
 
 .lesson-area {
@@ -2557,13 +2562,23 @@ body:not(.feat-transcript) [data-feature="transcript"] { display: none !importan
   transform: scale(0.96) !important;
 }
 
-@media (max-width: 960px) {
-  .sidebar {
+@media (max-width: 860px) {
+  .sidebar,
+  .app-shell.theater .sidebar {
     position: fixed !important;
     top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
     margin: 0 !important;
-    height: 100vh !important;
+    height: 100dvh !important;
     border-radius: 0 26px 26px 0 !important;
+    transform: translateX(-102%) !important;
+    pointer-events: none !important;
+  }
+  .sidebar.open,
+  .app-shell.theater .sidebar.open {
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
   }
   .topbar {
     margin: 10px 12px 0 !important;
