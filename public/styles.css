@@ -18,6 +18,10 @@
   --red: #ff453a;
   --arabic-font: 'Amiri', 'Traditional Arabic', 'Noto Naskh Arabic', serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --specular-sheen-core: rgba(110, 185, 255, 0.18);
+  --specular-sheen-mid: rgba(56, 152, 255, 0.09);
+  --specular-sheen-edge: rgba(14, 165, 233, 0.03);
+  --cursor-glow: radial-gradient(circle, rgba(56, 152, 255, 0.20) 0%, rgba(96, 165, 250, 0.08) 44%, transparent 72%);
 }
 
 * { box-sizing: border-box; }
@@ -1968,6 +1972,10 @@ kbd {
   --red: #ff3b30;
   --arabic-font: 'Amiri', 'Traditional Arabic', 'Noto Naskh Arabic', serif;
   --serif-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, sans-serif;
+  --specular-sheen-core: rgba(56, 152, 255, 0.24);
+  --specular-sheen-mid: rgba(125, 200, 255, 0.14);
+  --specular-sheen-edge: rgba(186, 230, 253, 0.05);
+  --cursor-glow: radial-gradient(circle, rgba(56, 152, 255, 0.22) 0%, rgba(125, 200, 255, 0.10) 42%, transparent 72%);
 }
 
 :root[data-theme="light"] html,
@@ -2633,4 +2641,206 @@ body:not(.feat-transcript) [data-feature="transcript"] { display: none !importan
   pointer-events: none;
   height: 0;
   width: 0;
+}
+
+/* =========================================================
+   Liquid Glass Cursor Hue, Ambient Drift, Scaling & Guardrails
+   ========================================================= */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .sidebar,
+html.theme-transitioning .topbar,
+html.theme-transitioning .glass-panel,
+html.theme-transitioning .glass-bar,
+html.theme-transitioning .glass-card,
+html.theme-transitioning .topbar-right,
+html.theme-transitioning .topbar-pill,
+html.theme-transitioning .subject-tabs,
+html.theme-transitioning .footer-feedback-btn,
+html.theme-transitioning .modal-card {
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease !important;
+}
+
+.bg-orb {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+.orb-1 {
+  animation: recOrbDrift1 22s ease-in-out infinite alternate;
+}
+.orb-2 {
+  animation: recOrbDrift2 25s ease-in-out infinite alternate;
+}
+@keyframes recOrbDrift1 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(38px, 24px, 0) scale(1.06); }
+  100% { transform: translate3d(-22px, 46px, 0) scale(0.96); }
+}
+@keyframes recOrbDrift2 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-40px, -26px, 0) scale(1.07); }
+  100% { transform: translate3d(20px, -42px, 0) scale(0.95); }
+}
+
+.cursor-hue {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 440px;
+  height: 440px;
+  margin: -220px 0 0 -220px;
+  border-radius: 50%;
+  background: var(--cursor-glow);
+  filter: blur(30px);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transform: translate3d(-999px, -999px, 0);
+  transition: opacity 260ms var(--ease);
+  z-index: 0;
+}
+
+.glass-card {
+  position: relative;
+}
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--specular-sheen-core) 0%,
+    var(--specular-sheen-mid) 36%,
+    var(--specular-sheen-edge) 58%,
+    transparent 74%
+  );
+  opacity: var(--sheen-opacity, 0);
+  transition: opacity 280ms var(--ease);
+  z-index: 1;
+}
+.glass-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Large Desktop Scaling */
+@media (min-width: 1600px) {
+  .sidebar {
+    width: 332px;
+    flex-basis: 332px;
+  }
+  .lesson-area {
+    padding: 20px 34px 24px !important;
+  }
+  .lesson-heading h1 {
+    font-size: clamp(22px, 1.8vw, 28px);
+  }
+}
+
+/* Compact Mobile Layout (Minimal Scrolling) */
+@media (max-width: 640px) {
+  .topbar {
+    margin: 8px 10px 0 !important;
+    padding: 5px 10px !important;
+    gap: 6px !important;
+    min-height: 44px;
+  }
+  .topbar-right {
+    padding: 3px 4px !important;
+    gap: 4px !important;
+  }
+  .topbar-pill {
+    padding: 5px 9px !important;
+    font-size: 11px !important;
+  }
+  .lesson-area {
+    padding: 12px 12px 18px !important;
+  }
+  .lesson-heading {
+    margin-bottom: 8px !important;
+    gap: 8px !important;
+  }
+  .lesson-heading h1 {
+    font-size: clamp(16px, 5vw, 20px) !important;
+  }
+  .lesson-quick-actions {
+    gap: 5px !important;
+  }
+  .complete-pill,
+  .chip-action {
+    padding: 4px 8px !important;
+    font-size: 10.5px !important;
+  }
+  .player-toolbar {
+    height: 34px !important;
+    padding: 0 10px !important;
+  }
+  .notes-card {
+    padding: 12px !important;
+  }
+  .site-footer {
+    padding: 10px 12px 16px !important;
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .crumb-root,
+  .crumb-sep {
+    display: none !important;
+  }
+  #themeToggleLabel {
+    display: none !important;
+  }
+  .theme-toggle-btn {
+    padding: 5px 8px !important;
+  }
+}
+
+/* Accessibility Guardrails */
+@media (prefers-reduced-motion: reduce) {
+  .bg-orb { animation: none !important; }
+  .cursor-hue { display: none !important; }
+  .glass-card::after { display: none !important; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .topbar-pill:active,
+  .chip-action:active,
+  .mini-action-btn:active,
+  .tool-btn:active,
+  .nav-button:active,
+  .subject-tab:active {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: rgba(18, 22, 32, 0.95);
+    --glass-strong: rgba(22, 27, 38, 0.97);
+    --glass-card: rgba(24, 29, 42, 0.95);
+  }
+  :root[data-theme="light"] {
+    --glass: rgba(255, 255, 255, 0.95);
+    --glass-strong: rgba(255, 255, 255, 0.98);
+    --glass-card: rgba(255, 255, 255, 0.96);
+  }
+  .glass-panel,
+  .glass-bar,
+  .glass-card,
+  .topbar,
+  .topbar-right,
+  .subject-tabs,
+  .footer-feedback-btn {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
 }

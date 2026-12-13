@@ -1067,8 +1067,17 @@
   const themeToggleLabel = $('themeToggleLabel');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-  function applyTheme(mode, persist = true) {
+  let themeCrossfadeTimer = null;
+
+  function applyTheme(mode, persist = true, animate = false) {
     const isLight = mode === 'light';
+    if (animate) {
+      document.documentElement.classList.add('theme-transitioning');
+      clearTimeout(themeCrossfadeTimer);
+      themeCrossfadeTimer = setTimeout(() => {
+        document.documentElement.classList.remove('theme-transitioning');
+      }, 320);
+    }
     if (isLight) {
       document.documentElement.setAttribute('data-theme', 'light');
     } else {
@@ -1088,12 +1097,64 @@
 
   function toggleTheme() {
     const next = getCurrentTheme() === 'light' ? 'dark' : 'light';
-    applyTheme(next, true);
+    applyTheme(next, true, true);
     showToast(next === 'light' ? 'Switched to Light Mode' : 'Switched to Dark Mode');
   }
 
-  applyTheme(getCurrentTheme(), false);
+  applyTheme(getCurrentTheme(), false, false);
   themeToggleBtn?.addEventListener('click', toggleTheme);
+
+  // Light-blue cursor hue & glass surface specular tracking
+  (function initSpecularTracking() {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced && reduced.matches) return;
+
+    const cursorHue = $('cursor-hue');
+    if (cursorHue) {
+      let globalRaf = 0;
+      let gx = -999;
+      let gy = -999;
+      window.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch') return;
+        gx = e.clientX;
+        gy = e.clientY;
+        if (!globalRaf) {
+          globalRaf = requestAnimationFrame(() => {
+            cursorHue.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0)`;
+            cursorHue.style.opacity = '1';
+            globalRaf = 0;
+          });
+        }
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => {
+        cursorHue.style.opacity = '0';
+      }, { passive: true });
+    }
+
+    document.querySelectorAll('.glass-card').forEach(surface => {
+      let rafId = 0;
+      let nextX = 0;
+      let nextY = 0;
+      surface.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch') return;
+        const rect = surface.getBoundingClientRect();
+        nextX = e.clientX - rect.left;
+        nextY = e.clientY - rect.top;
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            surface.style.setProperty('--mouse-x', `${nextX.toFixed(1)}px`);
+            surface.style.setProperty('--mouse-y', `${nextY.toFixed(1)}px`);
+            surface.style.setProperty('--sheen-opacity', '1');
+            rafId = 0;
+          });
+        }
+      }, { passive: true });
+      surface.addEventListener('pointerleave', () => {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        surface.style.setProperty('--sheen-opacity', '0');
+      }, { passive: true });
+    });
+  })();
 
   // Theater Mode & Mobile Sidebar
   function setTheater(val) {
