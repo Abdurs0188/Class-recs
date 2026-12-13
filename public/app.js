@@ -1146,12 +1146,29 @@
   window.addEventListener('offline', syncOfflineBanner);
   syncOfflineBanner();
 
-  // Feedback & Ideas Modal -> GitHub Issues + Copy Fallback
-  const GITHUB_ISSUES_URL = 'https://github.com/setupmyhp-del/Class-recs/issues/new';
+  // Feedback & Ideas Modal -> Direct Server Submit (no login) + GitHub Issues & Copy Fallback
+  const GITHUB_ISSUES_URL = 'https://github.com/Abdurs0188/Class-recs/issues/new';
+  let directFeedbackEnabled = false;
+
+  fetch('/api/feedback')
+    .then(r => (r.ok ? r.json() : null))
+    .then(cfg => {
+      if (cfg && cfg.directSubmit) {
+        directFeedbackEnabled = true;
+        if ($('feedbackSubmitBtn')) $('feedbackSubmitBtn').textContent = 'Submit Feedback';
+        if ($('feedbackModalHint')) {
+          $('feedbackModalHint').innerHTML = 'Spotted a bug, a missing recording, or have an idea to make <strong dir="rtl">في سبيل الله</strong> better? Send it straight to Abdurrahmaan — no login required.';
+        }
+      }
+    })
+    .catch(() => {});
+
   function buildFeedbackPayload() {
     const type = $('feedbackType').value;
     const summary = $('feedbackSummary').value.trim();
     const details = $('feedbackDetails').value.trim();
+    const contact = $('feedbackContact')?.value.trim() || '';
+    const website = $('feedbackWebsite')?.value.trim() || '';
     const includeContext = $('feedbackIncludeContext').checked;
     const typeLabels = {
       bug: 'Bug',
@@ -1161,6 +1178,7 @@
     };
     const title = `[${typeLabels[type] || 'Feedback'}] ${summary}`;
     const lines = [details];
+    if (contact) lines.push('', `**From:** ${contact}`);
     if (includeContext) {
       const cur = videos.find(v => String(v.id) === String(selectedId));
       lines.push('', '---', '**Context**');
@@ -1168,14 +1186,41 @@
       lines.push(`- Page URL: ${window.location.href}`);
       lines.push(`- Browser: ${navigator.userAgent}`);
     }
-    return { title, body: lines.join('\n'), label: type };
+    return { title, body: lines.join('\n'), label: type, summary, details, contact, website };
   }
 
   $('openFeedbackBtn')?.addEventListener('click', () => openModal('feedbackModal'));
-  $('feedbackForm')?.addEventListener('submit', e => {
+  $('footerFeedbackBtn')?.addEventListener('click', () => openModal('feedbackModal'));
+  $('feedbackForm')?.addEventListener('submit', async e => {
     e.preventDefault();
-    const { title, body, label } = buildFeedbackPayload();
-    const params = new URLSearchParams({ title, body, labels: label });
+    const payload = buildFeedbackPayload();
+    const submitBtn = $('feedbackSubmitBtn');
+    const prevLabel = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+    }
+    try {
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        closeModal('feedbackModal');
+        e.target.reset();
+        $('feedbackIncludeContext').checked = true;
+        showToast('Feedback sent! JazakAllahu khayran ✓');
+        return;
+      }
+    } catch (_) {}
+    finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevLabel || (directFeedbackEnabled ? 'Submit Feedback' : 'Submit on GitHub Issues ↗');
+      }
+    }
+    const params = new URLSearchParams({ title: payload.title, body: payload.body, labels: payload.label });
     window.open(`${GITHUB_ISSUES_URL}?${params.toString()}`, '_blank', 'noopener');
     closeModal('feedbackModal');
     e.target.reset();
