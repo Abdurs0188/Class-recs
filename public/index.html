@@ -19,16 +19,16 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Offline connection banner -->
+  <!-- offline banner -->
   <div class="offline-banner" id="offlineBanner" role="alert" hidden>
     ⚠ You appear to be offline — recordings need an internet connection, but your saved notes &amp; flashcards still work locally.
   </div>
-  <!-- Ambient Apple Blue Glow Backdrop -->
+  <!-- ambient glow backdrop -->
   <div class="bg-orb orb-1" aria-hidden="true"></div>
   <div class="bg-orb orb-2" aria-hidden="true"></div>
   <div class="cursor-hue" id="cursor-hue" aria-hidden="true"></div>
 
-  <!-- eMahad Login Modal -->
+  <!-- eMahad login prompt -->
   <div class="login-notice" id="loginNotice" role="dialog" aria-modal="true" aria-labelledby="loginNoticeTitle" hidden>
     <div class="login-notice-card glass-card">
       <div class="login-notice-icon">🔐</div>
@@ -104,10 +104,10 @@
         </div>
       </div>
 
-      <!-- Subject Cards with Per-Class Progress Bars -->
+      <!-- subject pills -->
       <nav class="subject-tabs" id="subjectTabs" aria-label="Choose a class"></nav>
 
-      <!-- Playlist Selector Bar (visible when Queues mode is active) -->
+      <!-- playlist bar (queues mode) -->
       <div class="playlist-bar" id="playlistBar" hidden>
         <select id="playlistSelect" aria-label="Select study playlist"></select>
         <button type="button" class="mini-action-btn" id="newPlaylistBtn" title="Create a new study queue">+ New</button>
@@ -164,9 +164,9 @@
       </header>
 
       <div class="workspace-grid" id="workspaceGrid">
-        <!-- Lesson Player & Notes Column -->
+        <!-- player & notes -->
         <section class="lesson-area">
-          <!-- Compact Lesson Header so Video Starts Immediately Above the Fold -->
+          <!-- lesson header -->
           <div class="lesson-heading">
             <div class="lesson-heading-main">
               <div class="lesson-title-row">
@@ -198,7 +198,7 @@
             </div>
           </div>
 
-          <!-- Maximized Glass Player Card -->
+          <!-- player -->
           <section class="player-card glass-card" id="playerCard" aria-label="Video player">
             <div class="player-toolbar">
               <div class="player-label">
@@ -223,14 +223,14 @@
             </div>
           </section>
 
-          <!-- Compact Navigation Bar -->
+          <!-- prev / next bar -->
           <div class="lesson-controls">
             <button id="prevBtn" class="nav-button secondary" type="button">← <span>Previous</span></button>
             <div class="lesson-position" id="lessonPosition">Lesson 1 of 118</div>
             <button id="nextBtn" class="nav-button primary" type="button"><span>Next lesson</span> →</button>
           </div>
 
-          <!-- Bilingual Class Transcriber (English + inline Arabic) -->
+          <!-- bilingual transcriber -->
           <section class="transcriber-panel glass-card" id="transcriberPanel" data-feature="transcript" aria-label="Bilingual class transcriber">
             <div class="transcriber-header">
               <div class="transcriber-title-group">
@@ -336,7 +336,7 @@
             </div>
           </section>
 
-          <!-- Personal Study Notes & Timestamps -->
+          <!-- study notes -->
           <section class="notes-panel glass-card" aria-label="Lesson notes">
             <div class="notes-header">
               <div class="notes-title-group">
@@ -368,7 +368,7 @@
           </section>
         </section>
 
-        <!-- Right Slide-Over Drawer: Free Arabic AI Study Studio -->
+        <!-- AI study studio drawer -->
         <aside class="study-studio glass-panel" id="studyStudio" aria-label="Arabic AI Study Studio" hidden>
           <div class="studio-header">
             <div class="studio-title-wrap">
@@ -616,7 +616,7 @@
     </div>
   </div>
 
-  <!-- Feedback & Ideas Modal (routes straight to GitHub Issues for free, with Copy fallback) -->
+  <!-- feedback modal -->
   <div class="modal-overlay" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle" hidden>
     <div class="modal-card glass-card">
       <div class="modal-header">

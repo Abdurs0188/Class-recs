@@ -10,7 +10,7 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[ch]));
 
-  const KEYS = {
+  const storeKeys = {
     completed: 'mahad-course-player-progress-v1',
     notes: 'mahad-notes-v1',
     bookmarks: 'mahad-bookmarks-v1',
@@ -32,18 +32,18 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
   }
 
-  let completed = readJSON(KEYS.completed, {}) || {};
-  let notes = readJSON(KEYS.notes, {}) || {};
-  let bookmarks = readJSON(KEYS.bookmarks, {}) || {};
-  let meta = readJSON(KEYS.meta, { lastId: null, streak: 0, lastStudyDate: null, emahadSignedIn: false, theater: false }) || {};
-  let customVideos = readJSON(KEYS.customVideos, []) || [];
-  let playlists = readJSON(KEYS.playlists, [
+  let completed = readJSON(storeKeys.completed, {}) || {};
+  let notes = readJSON(storeKeys.notes, {}) || {};
+  let bookmarks = readJSON(storeKeys.bookmarks, {}) || {};
+  let meta = readJSON(storeKeys.meta, { lastId: null, streak: 0, lastStudyDate: null, emahadSignedIn: false, theater: false }) || {};
+  let customVideos = readJSON(storeKeys.customVideos, []) || [];
+  let playlists = readJSON(storeKeys.playlists, [
     { id: 'pl-revision', name: 'Focus Queue / Revision', items: [] }
   ]);
   if (!Array.isArray(playlists) || !playlists.length) {
     playlists = [{ id: 'pl-revision', name: 'Focus Queue / Revision', items: [] }];
   }
-  let recentIds = readJSON(KEYS.recent, []) || [];
+  let recentIds = readJSON(storeKeys.recent, []) || [];
 
   let sortAsc = true;
   let activeFilter = 'all';
@@ -104,7 +104,6 @@
 
   const countCompleted = list => list.filter(v => completed[v.id]).length;
 
-  // Toast helper
   let toastTimer = null;
   function showToast(msg) {
     const el = $('toast');
@@ -115,7 +114,6 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, 2400);
   }
 
-  // Daily study streak
   function todayKey() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -128,7 +126,7 @@
     const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
     meta.streak = (meta.lastStudyDate === yKey) ? (meta.streak || 0) + 1 : 1;
     meta.lastStudyDate = today;
-    writeJSON(KEYS.meta, meta);
+    writeJSON(storeKeys.meta, meta);
     updateProgress();
   }
 
@@ -143,7 +141,7 @@
     $('streakBadge').textContent = `🔥 ${meta.streak || 0}d`;
   }
 
-  // Smart topic/module classifier for "Topics" grouping mode
+  // topic classifier for "Topics" grouping mode
   function inferTopicModule(video) {
     const text = `${video.title || ''} ${video.description || ''}`;
     const lessonNum = text.match(/lesson\s*(\d+)/i);
@@ -372,7 +370,7 @@
         } else {
           delete completed[video.id];
         }
-        writeJSON(KEYS.completed, completed);
+        writeJSON(storeKeys.completed, completed);
         if (String(selectedId) === String(video.id)) {
           $('completeCheckbox').checked = next;
         }
@@ -449,10 +447,10 @@
     // Track recently watched
     const wasRecent = recentIds.includes(String(video.id));
     recentIds = [String(video.id), ...recentIds.filter(x => x !== String(video.id))].slice(0, 20);
-    writeJSON(KEYS.recent, recentIds);
+    writeJSON(storeKeys.recent, recentIds);
 
     meta.lastId = video.id;
-    writeJSON(KEYS.meta, meta);
+    writeJSON(storeKeys.meta, meta);
 
     $('lessonTitle').textContent = video.title || 'Untitled video';
     document.title = `${video.title || video.category || 'Lesson'} — في سبيل الله`;
@@ -504,7 +502,7 @@
     } else {
       delete completed[selectedId];
     }
-    writeJSON(KEYS.completed, completed);
+    writeJSON(storeKeys.completed, completed);
     renderList();
     $('completeCheckbox').checked = !!completed[selectedId];
   }
@@ -518,7 +516,7 @@
       bookmarks[selectedId] = true;
       showToast('Saved to bookmarks ★');
     }
-    writeJSON(KEYS.bookmarks, bookmarks);
+    writeJSON(storeKeys.bookmarks, bookmarks);
     updateBookmarkUI(selectedId);
     renderList();
   }
@@ -542,7 +540,7 @@
     btn.addEventListener('click', () => setGroupMode(btn.dataset.group));
   });
 
-  // Custom Study Queues / Playlists
+  // custom playlists / study queues
   $('playlistSelect')?.addEventListener('change', e => {
     activePlaylistId = e.target.value;
     renderList();
@@ -560,7 +558,7 @@
     }
     playlists = playlists.filter(p => p.id !== activePlaylistId);
     activePlaylistId = playlists[0].id;
-    writeJSON(KEYS.playlists, playlists);
+    writeJSON(storeKeys.playlists, playlists);
     renderList();
     showToast('Study queue deleted');
   });
@@ -590,7 +588,7 @@
           pl.items = pl.items.filter(x => String(x) !== sid);
           showToast(`Removed from "${pl.name}"`);
         }
-        writeJSON(KEYS.playlists, playlists);
+        writeJSON(storeKeys.playlists, playlists);
         renderList();
         openPlaylistModal();
       });
@@ -607,14 +605,14 @@
     const newPl = { id: 'pl-' + Date.now(), name, items: selectedId ? [String(selectedId)] : [] };
     playlists.push(newPl);
     activePlaylistId = newPl.id;
-    writeJSON(KEYS.playlists, playlists);
+    writeJSON(storeKeys.playlists, playlists);
     $('newPlaylistNameInput').value = '';
     renderList();
     openPlaylistModal();
     showToast(`Created queue "${name}"`);
   });
 
-  // Notes auto-save, Timestamp helper, Arabic Harakat bar, Export
+  // notes auto-save, timestamps, harakat bar, export
   let noteSaveTimer = null;
   $('lessonNotesInput').addEventListener('input', e => {
     const val = e.target.value;
@@ -623,7 +621,7 @@
     noteSaveTimer = setTimeout(() => {
       if (val.trim()) notes[selectedId] = val;
       else delete notes[selectedId];
-      writeJSON(KEYS.notes, notes);
+      writeJSON(storeKeys.notes, notes);
       $('notesStatus').textContent = 'Saved ✓';
       renderList();
     }, 350);
@@ -686,7 +684,6 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  // Filter chips, sort, search
   document.querySelectorAll('.filter-chip').forEach(chip => {
     chip.addEventListener('click', () => {
       document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
@@ -788,7 +785,7 @@
   });
   renderTimer();
 
-  // Modals & Stats Dashboard + Full JSON Export/Import
+  // stats modal + json export/import
   function openModal(id) { $(id).hidden = false; }
   function closeModal(id) { $(id).hidden = true; }
   document.querySelectorAll('[data-close-modal]').forEach(btn => {
@@ -856,13 +853,13 @@
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        if (parsed.completed) { completed = parsed.completed; writeJSON(KEYS.completed, completed); }
-        if (parsed.notes) { notes = parsed.notes; writeJSON(KEYS.notes, notes); }
-        if (parsed.bookmarks) { bookmarks = parsed.bookmarks; writeJSON(KEYS.bookmarks, bookmarks); }
-        if (parsed.meta) { meta = { ...meta, ...parsed.meta }; writeJSON(KEYS.meta, meta); }
-        if (Array.isArray(parsed.playlists) && parsed.playlists.length) { playlists = parsed.playlists; activePlaylistId = playlists[0].id; writeJSON(KEYS.playlists, playlists); }
-        if (Array.isArray(parsed.recentIds)) { recentIds = parsed.recentIds; writeJSON(KEYS.recent, recentIds); }
-        if (Array.isArray(parsed.customVideos)) { customVideos = parsed.customVideos; writeJSON(KEYS.customVideos, customVideos); }
+        if (parsed.completed) { completed = parsed.completed; writeJSON(storeKeys.completed, completed); }
+        if (parsed.notes) { notes = parsed.notes; writeJSON(storeKeys.notes, notes); }
+        if (parsed.bookmarks) { bookmarks = parsed.bookmarks; writeJSON(storeKeys.bookmarks, bookmarks); }
+        if (parsed.meta) { meta = { ...meta, ...parsed.meta }; writeJSON(storeKeys.meta, meta); }
+        if (Array.isArray(parsed.playlists) && parsed.playlists.length) { playlists = parsed.playlists; activePlaylistId = playlists[0].id; writeJSON(storeKeys.playlists, playlists); }
+        if (Array.isArray(parsed.recentIds)) { recentIds = parsed.recentIds; writeJSON(storeKeys.recent, recentIds); }
+        if (Array.isArray(parsed.customVideos)) { customVideos = parsed.customVideos; writeJSON(storeKeys.customVideos, customVideos); }
         if (Array.isArray(parsed.customFlashcards)) writeJSON('mahad-custom-flashcards-v1', parsed.customFlashcards);
         if (parsed.masteredFlashcards) writeJSON('mahad-mastered-flashcards-v1', parsed.masteredFlashcards);
         if (parsed.transcripts && typeof parsed.transcripts === 'object') {
@@ -881,7 +878,7 @@
     e.target.value = '';
   });
 
-  // Add / Smart Import Recordings Modal (GitHub-only sync; button removed)
+  // add/import modal (github-only sync; button removed)
   $('openAddVideoBtn')?.addEventListener('click', () => openModal('addVideoModal'));
   $('addVideoForm').addEventListener('submit', e => {
     e.preventDefault();
@@ -895,7 +892,7 @@
       category: $('newVideoCategory').value
     };
     customVideos.push(newVid);
-    writeJSON(KEYS.customVideos, customVideos);
+    writeJSON(storeKeys.customVideos, customVideos);
     rebuildCatalog();
     selectVideo(newVid.id);
     e.target.reset();
@@ -921,7 +918,7 @@
     });
   });
 
-  const BN_TO_CATEGORY = { '1890': 'Sarf Class', '1892': 'Nahw Class', '1893': 'Fiqh Class', '1894': 'Lugha Class' };
+  const bnToCat = { '1890': 'Sarf Class', '1892': 'Nahw Class', '1893': 'Fiqh Class', '1894': 'Lugha Class' };
   function extractRecordingsFromRawHtml(rawHtml, forcedCategory) {
     const existingIds = new Set(videos.map(v => String(v.id)));
     const added = [];
@@ -939,7 +936,7 @@
       const bnMatch = fullUrl.match(/[?&]bn=(\d+)/i);
       const detectedCat = (forcedCategory && forcedCategory !== 'auto')
         ? forcedCategory
-        : (bnMatch && BN_TO_CATEGORY[bnMatch[1]]) || activeCategory || 'Lugha Class';
+        : (bnMatch && bnToCat[bnMatch[1]]) || activeCategory || 'Lugha Class';
       const snippet = rawHtml.slice(Math.max(0, m.index - 1000), Math.min(rawHtml.length, m.index + 1000));
       const dateMatch = snippet.match(/\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s+[A-Z][a-z]+\s+\d{1,2},\s+\d{4}\b/);
       const durMatch = snippet.match(/(\d{1,3})\s*(?:min|minutes)/i);
@@ -963,7 +960,7 @@
       return;
     }
     customVideos.push(...newItems);
-    writeJSON(KEYS.customVideos, customVideos);
+    writeJSON(storeKeys.customVideos, customVideos);
     rebuildCatalog();
     renderList();
     selectVideo(newItems[0].id);
@@ -990,7 +987,7 @@
     $('importHtmlText').value = '';
   });
 
-  // eMahad Login Popup (resets daily when "Don't ask again today" is checked, or never asks if "Never ask again" is checked)
+  // emahad login popup (resets daily unless "never ask again" is checked)
   const loginNotice = $('loginNotice');
   const loginPopupStatus = $('loginPopupStatus');
   let loginPopupPoll = null;
@@ -998,10 +995,10 @@
   function finishLoginFlow(reloadFrame) {
     if ($('loginNeverAsk')?.checked) {
       meta.loginNeverAsk = true;
-      writeJSON(KEYS.meta, meta);
+      writeJSON(storeKeys.meta, meta);
     } else if ($('loginDontShowToday')?.checked) {
       meta.loginDismissedDate = todayKey();
-      writeJSON(KEYS.meta, meta);
+      writeJSON(storeKeys.meta, meta);
     }
     loginNotice.hidden = true;
     if (reloadFrame) {
@@ -1060,8 +1057,8 @@
     loginNotice.hidden = false;
   });
 
-  // Light / Dark Mode Toggle (Light = Scholarly Canvas, Dark = Deep Purple)
-  const THEME_KEY = 'mahad-theme-v1';
+  // light / dark theme toggle
+  const themeKey = 'mahad-theme-v1';
   const themeToggleBtn = $('themeToggleBtn');
   const themeToggleIcon = $('themeToggleIcon');
   const themeToggleLabel = $('themeToggleLabel');
@@ -1087,7 +1084,7 @@
     if (themeToggleLabel) themeToggleLabel.textContent = isLight ? 'Dark' : 'Light';
     if (themeColorMeta) themeColorMeta.setAttribute('content', isLight ? '#e8eef5' : '#070d1a');
     if (persist) {
-      try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (_) {}
+      try { localStorage.setItem(themeKey, isLight ? 'light' : 'dark'); } catch (_) {}
     }
   }
 
@@ -1104,7 +1101,7 @@
   applyTheme(getCurrentTheme(), false, false);
   themeToggleBtn?.addEventListener('click', toggleTheme);
 
-  // Light-blue cursor hue & glass surface specular tracking
+  // cursor glow & glass card specular tracking
   (function initSpecularTracking() {
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduced && reduced.matches) return;
@@ -1156,11 +1153,10 @@
     });
   })();
 
-  // Theater Mode & Mobile Sidebar
   function setTheater(val) {
     meta.theater = !!val;
     $('appShell').classList.toggle('theater', meta.theater);
-    writeJSON(KEYS.meta, meta);
+    writeJSON(storeKeys.meta, meta);
   }
   if (meta.theater) $('appShell').classList.add('theater');
   $('theaterBtn').addEventListener('click', () => setTheater(!meta.theater));
@@ -1171,7 +1167,6 @@
   $('closeSidebar').addEventListener('click', closeMobileSidebar);
   $('mobileScrim').addEventListener('click', closeMobileSidebar);
 
-  // Player controls & fullscreen
   async function toggleFullscreen() {
     const frame = $('videoFrame');
     const target = $('playerCard');
@@ -1198,7 +1193,6 @@
     }
   });
 
-  // Offline / Online connection banner
   function syncOfflineBanner() {
     const banner = $('offlineBanner');
     if (banner) banner.hidden = navigator.onLine !== false;
@@ -1207,8 +1201,8 @@
   window.addEventListener('offline', syncOfflineBanner);
   syncOfflineBanner();
 
-  // Feedback & Ideas Modal -> Direct Server Submit (no login) + GitHub Issues & Copy Fallback
-  const GITHUB_ISSUES_URL = 'https://github.com/Abdurs0188/Class-recs/issues/new';
+  // feedback modal -> direct api submit, fallback to github issues or copy
+  const issuesUrl = 'https://github.com/Abdurs0188/Class-recs/issues/new';
   let directFeedbackEnabled = false;
 
   fetch('/api/feedback')
@@ -1282,7 +1276,7 @@
       }
     }
     const params = new URLSearchParams({ title: payload.title, body: payload.body, labels: payload.label });
-    window.open(`${GITHUB_ISSUES_URL}?${params.toString()}`, '_blank', 'noopener');
+    window.open(`${issuesUrl}?${params.toString()}`, '_blank', 'noopener');
     closeModal('feedbackModal');
     e.target.reset();
     $('feedbackIncludeContext').checked = true;
@@ -1324,7 +1318,6 @@
     $('playerPlaceholder').hidden = false;
   });
 
-  // Keyboard shortcuts
   $('openShortcutsBtn').addEventListener('click', () => openModal('shortcutsModal'));
   document.addEventListener('keydown', e => {
     const inField = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);

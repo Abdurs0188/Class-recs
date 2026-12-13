@@ -1,30 +1,23 @@
 #!/usr/bin/env node
 /**
- * Weekly eMahad BigBlueButton Recordings Auto-Sync
- * Zero external dependencies (Node 20+ built-in fetch).
- *
- * Environment variables (set via GitHub Actions Secrets):
- *   EMAHAD_USERNAME         (required) Your eMahad Campus username/email
- *   EMAHAD_PASSWORD         (required) Your eMahad Campus password
- *   EMAHAD_COURSE_URL       (optional) Direct course URL if you want to target one course page
- *   CLOUDFLARE_ACCOUNT_ID   (optional) For free Workers AI topic cleanup on new recordings
- *   CLOUDFLARE_API_TOKEN    (optional) For free Workers AI topic cleanup on new recordings
+ * weekly emahad BBB recordings sync (node 20+ fetch, no deps)
+ * needs EMAHAD_USERNAME & EMAHAD_PASSWORD; EMAHAD_COURSE_URL / CLOUDFLARE_* are optional
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 
-const BASE_URL = 'https://campus.emahad.org';
+const baseUrl = 'https://campus.emahad.org';
 
-// Exact eMahad BigBlueButton class pages (cmid = view.php?id=..., bn = activity ID)
-const TARGET_CLASSES = [
-  { name: 'Lugha Class', bn: '1894', cmid: '59500', url: `${BASE_URL}/mod/bigbluebuttonbn/view.php?id=59500`, match: /lugha/i },
-  { name: 'Sarf Class', bn: '1890', cmid: '59488', url: `${BASE_URL}/mod/bigbluebuttonbn/view.php?id=59488`, match: /sarf/i },
-  { name: 'Nahw Class', bn: '1892', cmid: '59493', url: `${BASE_URL}/mod/bigbluebuttonbn/view.php?id=59493`, match: /nahw/i },
-  { name: 'Fiqh Class', bn: '1893', cmid: '59497', url: `${BASE_URL}/mod/bigbluebuttonbn/view.php?id=59497`, match: /fiqh/i }
+// emahad BBB class pages (cmid = view.php?id=..., bn = activity id)
+const targetClasses = [
+  { name: 'Lugha Class', bn: '1894', cmid: '59500', url: `${baseUrl}/mod/bigbluebuttonbn/view.php?id=59500`, match: /lugha/i },
+  { name: 'Sarf Class', bn: '1890', cmid: '59488', url: `${baseUrl}/mod/bigbluebuttonbn/view.php?id=59488`, match: /sarf/i },
+  { name: 'Nahw Class', bn: '1892', cmid: '59493', url: `${baseUrl}/mod/bigbluebuttonbn/view.php?id=59493`, match: /nahw/i },
+  { name: 'Fiqh Class', bn: '1893', cmid: '59497', url: `${baseUrl}/mod/bigbluebuttonbn/view.php?id=59497`, match: /fiqh/i }
 ];
 
-// Minimal cookie jar for MoodleSession
+// simple cookie jar for MoodleSession
 class CookieJar {
   constructor() { this.cookies = new Map(); }
   update(res) {
@@ -79,7 +72,7 @@ function decodeHtml(str) {
 
 async function loginToEmahad(username, password) {
   console.log('1. Fetching eMahad login page…');
-  const loginPageRes = await http(`${BASE_URL}/login/index.php`);
+  const loginPageRes = await http(`${baseUrl}/login/index.php`);
   const loginHtml = await loginPageRes.text();
 
   const tokenMatch = loginHtml.match(/name="logintoken"\s+value="([^"]+)"/i)
@@ -94,7 +87,7 @@ async function loginToEmahad(username, password) {
   });
 
   console.log('2. Signing in to eMahad Campus…');
-  const postRes = await http(`${BASE_URL}/login/index.php`, {
+  const postRes = await http(`${baseUrl}/login/index.php`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: form.toString()
@@ -114,21 +107,21 @@ function parseRecordingsFromHtml(html, category, defaultBn) {
   const found = [];
   const seen = new Set();
 
-  // Match BigBlueButton playback URLs anywhere in HTML or embedded JSON
+  // find BBB playback urls in html or json
   const urlRegex = /(?:https?:\/\/campus\.emahad\.org)?\/mod\/bigbluebuttonbn\/bbb_view\.php\?[^"'\s<>\\]+/gi;
   let match;
   while ((match = urlRegex.exec(html)) !== null) {
     const cleanUrl = match[0]
       .replace(/&amp;/g, '&')
       .replace(/\\\//g, '/');
-    const fullUrl = cleanUrl.startsWith('http') ? cleanUrl : `${BASE_URL}${cleanUrl}`;
+    const fullUrl = cleanUrl.startsWith('http') ? cleanUrl : `${baseUrl}${cleanUrl}`;
     const ridMatch = fullUrl.match(/[?&]rid=(\d+)/i);
     if (!ridMatch) continue;
     const rid = ridMatch[1];
     if (seen.has(rid)) continue;
     seen.add(rid);
 
-    // Inspect nearby HTML/row context around the link for title, description, date, duration
+    // grab nearby html/row text for title, desc, date, duration
     const start = Math.max(0, match.index - 1200);
     const end = Math.min(html.length, match.index + 1200);
     const snippet = html.slice(start, end);
@@ -145,7 +138,7 @@ function parseRecordingsFromHtml(html, category, defaultBn) {
       description: descMatch ? decodeHtml(descMatch[1]) : '',
       date: dateMatch ? dateMatch[0] : '',
       durationMinutes: durMatch ? Number(durMatch[1]) : 40,
-      url: fullUrl.includes('bn=') ? fullUrl : `${BASE_URL}/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=${defaultBn}&rid=${rid}&rtype=presentation`,
+      url: fullUrl.includes('bn=') ? fullUrl : `${baseUrl}/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=${defaultBn}&rid=${rid}&rtype=presentation`,
       category
     });
   }
@@ -167,7 +160,7 @@ function parseMoodleTableData(tableDataStr, category, defaultBn) {
     const urlMatch = playbackHtml.match(/(?:https?:\/\/campus\.emahad\.org)?\/mod\/bigbluebuttonbn\/bbb_view\.php\?[^"'\s<>\\]+/i);
     if (!urlMatch) continue;
     const cleanUrl = urlMatch[0].replace(/&amp;/g, '&').replace(/\\\//g, '/');
-    const fullUrl = cleanUrl.startsWith('http') ? cleanUrl : `${BASE_URL}${cleanUrl}`;
+    const fullUrl = cleanUrl.startsWith('http') ? cleanUrl : `${baseUrl}${cleanUrl}`;
     const ridMatch = fullUrl.match(/[?&]rid=(\d+)/i);
     if (!ridMatch) continue;
 
@@ -190,7 +183,7 @@ function parseMoodleTableData(tableDataStr, category, defaultBn) {
       description,
       date: dateStr,
       durationMinutes: durMatch ? Number(durMatch[1]) : 40,
-      url: fullUrl.includes('bn=') ? fullUrl : `${BASE_URL}/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=${defaultBn}&rid=${ridMatch[1]}&rtype=presentation`,
+      url: fullUrl.includes('bn=') ? fullUrl : `${baseUrl}/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=${defaultBn}&rid=${ridMatch[1]}&rtype=presentation`,
       category
     });
   }
@@ -200,9 +193,9 @@ function parseMoodleTableData(tableDataStr, category, defaultBn) {
 async function fetchBbbTableAjax(bn, sesskey, category) {
   if (!sesskey) return [];
 
-  // 1. Modern Moodle 4.x Webservice AJAX (mod_bigbluebuttonbn_get_recordings)
+  // 1. moodle 4.x webservice ajax
   try {
-    const wsUrl = `${BASE_URL}/lib/ajax/service.php?sesskey=${encodeURIComponent(sesskey)}&info=mod_bigbluebuttonbn_get_recordings`;
+    const wsUrl = `${baseUrl}/lib/ajax/service.php?sesskey=${encodeURIComponent(sesskey)}&info=mod_bigbluebuttonbn_get_recordings`;
     const res = await http(wsUrl, {
       method: 'POST',
       headers: {
@@ -229,9 +222,9 @@ async function fetchBbbTableAjax(bn, sesskey, category) {
     }
   } catch (_) {}
 
-  // 2. Legacy Moodle BigBlueButton AJAX fallback
+  // 2. legacy moodle BBB ajax fallback
   try {
-    const endpoint = `${BASE_URL}/mod/bigbluebuttonbn/bbb_ajax.php?action=recording_info&bn=${bn}&sesskey=${encodeURIComponent(sesskey)}`;
+    const endpoint = `${baseUrl}/mod/bigbluebuttonbn/bbb_ajax.php?action=recording_info&bn=${bn}&sesskey=${encodeURIComponent(sesskey)}`;
     const res = await http(endpoint, { headers: { Accept: 'application/json' } });
     if (!res.ok) return [];
     const text = await res.text();
@@ -250,22 +243,22 @@ async function discoverTabLinks(startHtml, courseUrl) {
     html = await res.text();
   }
 
-  // Look for links to BigBlueButton class tabs ("Sarf Class", "Fiqh Class", etc.)
+  // find links to BBB class tabs
   const linkRegex = /<a[^>]+href="([^"]*mod\/bigbluebuttonbn\/view\.php\?[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
   let m;
   while ((m = linkRegex.exec(html)) !== null) {
     const href = decodeHtml(m[1]);
     const label = decodeHtml(m[2]);
-    for (const cls of TARGET_CLASSES) {
+    for (const cls of targetClasses) {
       if (cls.match.test(label) && !discovered.has(cls.name)) {
-        discovered.set(cls.name, href.startsWith('http') ? href : `${BASE_URL}${href}`);
+        discovered.set(cls.name, href.startsWith('http') ? href : `${baseUrl}${href}`);
       }
     }
   }
   return discovered;
 }
 
-async function maybeEnrichWithFreeAi(newVideos) {
+async function enrichWithAi(newVideos) {
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
   const apiToken = process.env.CLOUDFLARE_API_TOKEN;
   if (!accountId || !apiToken || !newVideos.length) return newVideos;
@@ -321,8 +314,8 @@ async function main() {
   console.log('3. Scanning eMahad class tabs for recordings…');
   const newlyFound = [];
 
-  for (const cls of TARGET_CLASSES) {
-    const tabUrl = cls.url || discoveredTabs.get(cls.name) || `${BASE_URL}/mod/bigbluebuttonbn/view.php?b=${cls.bn}`;
+  for (const cls of targetClasses) {
+    const tabUrl = cls.url || discoveredTabs.get(cls.name) || `${baseUrl}/mod/bigbluebuttonbn/view.php?b=${cls.bn}`;
     console.log(`   Checking ${cls.name}: ${tabUrl}`);
     const pageRes = await http(tabUrl);
     const pageHtml = await pageRes.text();
@@ -349,9 +342,9 @@ async function main() {
     return;
   }
 
-  await maybeEnrichWithFreeAi(newlyFound);
+  await enrichWithAi(newlyFound);
 
-  // Stamp lastSyncedAt and write both videos.json and videos.js
+  // update timestamp and write videos.json + videos.js
   library.lastSyncedAt = new Date().toISOString();
   library.videos = [...newlyFound, ...library.videos];
   fs.writeFileSync(jsonPath, JSON.stringify(library, null, 2) + '\n', 'utf8');

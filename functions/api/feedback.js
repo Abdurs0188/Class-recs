@@ -1,23 +1,21 @@
-// Cloudflare Pages Function: GET/POST /api/feedback
-// Allows visitors to submit feedback without logging into GitHub when
-// GITHUB_FEEDBACK_TOKEN or DISCORD_WEBHOOK_URL is set in Cloudflare Pages secrets.
+// pages function for /api/feedback (lets ppl submit w/out logging into github)
 
-const JSON_HEADERS = {
+const jsonHeaders = {
   'Content-Type': 'application/json; charset=utf-8',
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type'
 };
 
-const DEFAULT_REPO = 'Abdurs0188/Class-recs';
+const defaultRepo = 'Abdurs0188/Class-recs';
 
 export async function onRequestOptions() {
-  return new Response(null, { status: 204, headers: JSON_HEADERS });
+  return new Response(null, { status: 204, headers: jsonHeaders });
 }
 
 export async function onRequestGet({ env }) {
   const directSubmit = Boolean(env && (env.GITHUB_FEEDBACK_TOKEN || env.DISCORD_WEBHOOK_URL));
-  return new Response(JSON.stringify({ directSubmit }), { status: 200, headers: JSON_HEADERS });
+  return new Response(JSON.stringify({ directSubmit }), { status: 200, headers: jsonHeaders });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -27,13 +25,13 @@ export async function onRequestPost({ request, env }) {
   } catch (_) {
     return new Response(JSON.stringify({ error: 'Invalid JSON request.' }), {
       status: 400,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
 
-  // Honeypot field: ignore automated spam silently
+  // honeypot - silently ignore bots
   if (String(body?.website || '').trim()) {
-    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: jsonHeaders });
   }
 
   const title = String(body?.title || body?.summary || '').trim().slice(0, 180);
@@ -43,12 +41,12 @@ export async function onRequestPost({ request, env }) {
   if (!title || !issueBody) {
     return new Response(JSON.stringify({ error: 'Summary and details are required.' }), {
       status: 400,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
 
   if (env && env.GITHUB_FEEDBACK_TOKEN) {
-    const repo = String(env.GITHUB_FEEDBACK_REPO || DEFAULT_REPO).trim();
+    const repo = String(env.GITHUB_FEEDBACK_REPO || defaultRepo).trim();
     const ghRes = await fetch(`https://api.github.com/repos/${repo}/issues`, {
       method: 'POST',
       headers: {
@@ -67,13 +65,13 @@ export async function onRequestPost({ request, env }) {
     if (!ghRes.ok) {
       return new Response(JSON.stringify({ error: 'Failed to forward feedback to GitHub.' }), {
         status: 502,
-        headers: JSON_HEADERS
+        headers: jsonHeaders
       });
     }
     const created = await ghRes.json();
     return new Response(JSON.stringify({ ok: true, mode: 'github', issueUrl: created?.html_url || null }), {
       status: 200,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
 
@@ -87,14 +85,14 @@ export async function onRequestPost({ request, env }) {
     if (!dRes.ok) {
       return new Response(JSON.stringify({ error: 'Failed to deliver feedback.' }), {
         status: 502,
-        headers: JSON_HEADERS
+        headers: jsonHeaders
       });
     }
-    return new Response(JSON.stringify({ ok: true, mode: 'discord' }), { status: 200, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ ok: true, mode: 'discord' }), { status: 200, headers: jsonHeaders });
   }
 
   return new Response(JSON.stringify({ ok: false, configured: false }), {
     status: 503,
-    headers: JSON_HEADERS
+    headers: jsonHeaders
   });
 }

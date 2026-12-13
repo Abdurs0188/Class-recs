@@ -1,14 +1,13 @@
-// Cloudflare Worker with Static Assets + Free Workers AI (/api/ai-tutor)
-// Static site files live in ./public and are served via env.ASSETS.
+// worker entry: routes /api/* and serves ./public via env.ASSETS
 
-const JSON_HEADERS = {
+const jsonHeaders = {
   'Content-Type': 'application/json; charset=utf-8',
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type'
 };
 
-const DEFAULT_BILINGUAL_PROMPT =
+const bilingualPrompt =
   'This is an Islamic Alim class lecture in English with Arabic words, Quranic phrases, and grammar terms in the middle. ' +
   'Keep English in English and write Arabic terms in Arabic script, such as: ' +
   'بسم الله الرحمن الرحيم، الحمد لله، صلى الله عليه وسلم، مبتدأ، خبر، فعل، فاعل، مفعول به، حرف جر، اسم مجرور، مضاف، مضاف إليه، صرف، نحو، فقه، لغة، إعراب، مرفوع، منصوب، مجرور.';
@@ -25,24 +24,24 @@ function base64ToUint8Array(base64) {
 
 async function handleTranscribe(request, env) {
   if (request.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: JSON_HEADERS });
+    return new Response(null, { status: 204, headers: jsonHeaders });
   }
   if (request.method === 'GET') {
     return new Response(
       JSON.stringify({ available: Boolean(env && env.AI), model: '@cf/openai/whisper-large-v3-turbo' }),
-      { status: 200, headers: JSON_HEADERS }
+      { status: 200, headers: jsonHeaders }
     );
   }
   if (request.method !== 'POST') {
     return new Response(JSON.stringify({ error: 'Method not allowed' }), {
       status: 405,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
   if (!env || !env.AI) {
     return new Response(
       JSON.stringify({ error: 'Cloudflare Workers AI binding (AI) is not configured.' }),
-      { status: 503, headers: JSON_HEADERS }
+      { status: 503, headers: jsonHeaders }
     );
   }
 
@@ -52,7 +51,7 @@ async function handleTranscribe(request, env) {
   } catch (_) {
     return new Response(JSON.stringify({ error: 'Invalid JSON request.' }), {
       status: 400,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
 
@@ -60,7 +59,7 @@ async function handleTranscribe(request, env) {
   if (action === 'status') {
     return new Response(
       JSON.stringify({ available: true, model: '@cf/openai/whisper-large-v3-turbo' }),
-      { status: 200, headers: JSON_HEADERS }
+      { status: 200, headers: jsonHeaders }
     );
   }
 
@@ -69,7 +68,7 @@ async function handleTranscribe(request, env) {
     if (!rawText) {
       return new Response(JSON.stringify({ error: 'Text is required.' }), {
         status: 400,
-        headers: JSON_HEADERS
+        headers: jsonHeaders
       });
     }
     const lesson = body?.lesson || null;
@@ -111,14 +110,14 @@ async function handleTranscribe(request, env) {
       if (!polished) {
         return new Response(JSON.stringify({ error: 'No polish result returned.' }), {
           status: 502,
-          headers: JSON_HEADERS
+          headers: jsonHeaders
         });
       }
-      return new Response(JSON.stringify({ text: polished }), { status: 200, headers: JSON_HEADERS });
+      return new Response(JSON.stringify({ text: polished }), { status: 200, headers: jsonHeaders });
     } catch (err) {
       return new Response(
         JSON.stringify({ error: 'Polish request failed.', detail: String(err?.message || err) }),
-        { status: 502, headers: JSON_HEADERS }
+        { status: 502, headers: jsonHeaders }
       );
     }
   }
@@ -127,19 +126,19 @@ async function handleTranscribe(request, env) {
   if (!audioBase64) {
     return new Response(JSON.stringify({ error: 'Base64 audio payload is required.' }), {
       status: 400,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
   if (audioBase64.length > 8_500_000) {
     return new Response(
       JSON.stringify({ error: 'Audio chunk is too large. Please keep chunks under 6 MB.' }),
-      { status: 413, headers: JSON_HEADERS }
+      { status: 413, headers: jsonHeaders }
     );
   }
 
   const lesson = body?.lesson || null;
   const customHint = lesson ? ` Current class: ${lesson.category || ''} — ${lesson.title || ''}.` : '';
-  const initialPrompt = (String(body?.prompt || '').trim() || DEFAULT_BILINGUAL_PROMPT + customHint).slice(0, 600);
+  const initialPrompt = (String(body?.prompt || '').trim() || bilingualPrompt + customHint).slice(0, 600);
 
   try {
     const turboResult = await env.AI.run('@cf/openai/whisper-large-v3-turbo', {
@@ -153,7 +152,7 @@ async function handleTranscribe(request, env) {
     const language = turboResult?.transcription_info?.language || turboResult?.language || 'mixed';
     return new Response(
       JSON.stringify({ text, segments, language, model: '@cf/openai/whisper-large-v3-turbo' }),
-      { status: 200, headers: JSON_HEADERS }
+      { status: 200, headers: jsonHeaders }
     );
   } catch (turboErr) {
     try {
@@ -162,7 +161,7 @@ async function handleTranscribe(request, env) {
       const text = String(fallbackResult?.text || fallbackResult?.result?.text || '').trim();
       return new Response(
         JSON.stringify({ text, segments: [], language: 'mixed', model: '@cf/openai/whisper' }),
-        { status: 200, headers: JSON_HEADERS }
+        { status: 200, headers: jsonHeaders }
       );
     } catch (fallbackErr) {
       return new Response(
@@ -170,7 +169,7 @@ async function handleTranscribe(request, env) {
           error: 'Workers AI transcription failed.',
           detail: String(turboErr?.message || fallbackErr?.message || turboErr)
         }),
-        { status: 502, headers: JSON_HEADERS }
+        { status: 502, headers: jsonHeaders }
       );
     }
   }
@@ -178,18 +177,18 @@ async function handleTranscribe(request, env) {
 
 async function handleAiTutor(request, env) {
   if (request.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: JSON_HEADERS });
+    return new Response(null, { status: 204, headers: jsonHeaders });
   }
   if (request.method !== 'POST') {
     return new Response(JSON.stringify({ error: 'Method not allowed' }), {
       status: 405,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
   if (!env || !env.AI) {
     return new Response(
       JSON.stringify({ error: 'Cloudflare Workers AI binding (AI) is not configured.' }),
-      { status: 503, headers: JSON_HEADERS }
+      { status: 503, headers: jsonHeaders }
     );
   }
 
@@ -199,7 +198,7 @@ async function handleAiTutor(request, env) {
   } catch (_) {
     return new Response(JSON.stringify({ error: 'Invalid JSON request.' }), {
       status: 400,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
 
@@ -207,7 +206,7 @@ async function handleAiTutor(request, env) {
   if (!userMessage) {
     return new Response(JSON.stringify({ error: 'Message is required.' }), {
       status: 400,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
 
@@ -258,46 +257,46 @@ async function handleAiTutor(request, env) {
     if (!reply) {
       return new Response(JSON.stringify({ error: 'No response from AI model.' }), {
         status: 502,
-        headers: JSON_HEADERS
+        headers: jsonHeaders
       });
     }
-    return new Response(JSON.stringify({ reply }), { status: 200, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ reply }), { status: 200, headers: jsonHeaders });
   } catch (err) {
     return new Response(
       JSON.stringify({ error: 'Workers AI request failed.', detail: String(err?.message || err) }),
-      { status: 502, headers: JSON_HEADERS }
+      { status: 502, headers: jsonHeaders }
     );
   }
 }
 
 async function handleFeedback(request, env) {
   if (request.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: JSON_HEADERS });
+    return new Response(null, { status: 204, headers: jsonHeaders });
   }
   if (request.method === 'GET') {
     const directSubmit = Boolean(env && (env.GITHUB_FEEDBACK_TOKEN || env.DISCORD_WEBHOOK_URL));
-    return new Response(JSON.stringify({ directSubmit }), { status: 200, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ directSubmit }), { status: 200, headers: jsonHeaders });
   }
   if (request.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), { status: 405, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ error: 'Method not allowed' }), { status: 405, headers: jsonHeaders });
   }
 
   let body;
   try {
     body = await request.json();
   } catch (_) {
-    return new Response(JSON.stringify({ error: 'Invalid JSON request.' }), { status: 400, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ error: 'Invalid JSON request.' }), { status: 400, headers: jsonHeaders });
   }
 
   if (String(body?.website || '').trim()) {
-    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: jsonHeaders });
   }
 
   const title = String(body?.title || body?.summary || '').trim().slice(0, 180);
   const issueBody = String(body?.body || body?.details || '').trim().slice(0, 4000);
   const label = String(body?.label || '').trim().slice(0, 40);
   if (!title || !issueBody) {
-    return new Response(JSON.stringify({ error: 'Summary and details are required.' }), { status: 400, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ error: 'Summary and details are required.' }), { status: 400, headers: jsonHeaders });
   }
 
   if (env && env.GITHUB_FEEDBACK_TOKEN) {
@@ -313,10 +312,10 @@ async function handleFeedback(request, env) {
       body: JSON.stringify({ title, body: issueBody, ...(label ? { labels: [label] } : {}) })
     });
     if (!ghRes.ok) {
-      return new Response(JSON.stringify({ error: 'Failed to forward feedback to GitHub.' }), { status: 502, headers: JSON_HEADERS });
+      return new Response(JSON.stringify({ error: 'Failed to forward feedback to GitHub.' }), { status: 502, headers: jsonHeaders });
     }
     const created = await ghRes.json();
-    return new Response(JSON.stringify({ ok: true, mode: 'github', issueUrl: created?.html_url || null }), { status: 200, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ ok: true, mode: 'github', issueUrl: created?.html_url || null }), { status: 200, headers: jsonHeaders });
   }
 
   if (env && env.DISCORD_WEBHOOK_URL) {
@@ -327,12 +326,12 @@ async function handleFeedback(request, env) {
       body: JSON.stringify({ content })
     });
     if (!dRes.ok) {
-      return new Response(JSON.stringify({ error: 'Failed to deliver feedback.' }), { status: 502, headers: JSON_HEADERS });
+      return new Response(JSON.stringify({ error: 'Failed to deliver feedback.' }), { status: 502, headers: jsonHeaders });
     }
-    return new Response(JSON.stringify({ ok: true, mode: 'discord' }), { status: 200, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ ok: true, mode: 'discord' }), { status: 200, headers: jsonHeaders });
   }
 
-  return new Response(JSON.stringify({ ok: false, configured: false }), { status: 503, headers: JSON_HEADERS });
+  return new Response(JSON.stringify({ ok: false, configured: false }), { status: 503, headers: jsonHeaders });
 }
 
 export default {

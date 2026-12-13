@@ -1,9 +1,6 @@
-// Cloudflare Pages Function: POST /api/ai-tutor
-// Uses Cloudflare Workers AI (Free Tier: 10,000 Neurons/day, no paid API key required).
-// In Cloudflare Pages -> Settings -> Functions -> Workers AI bindings:
-// Add binding named: AI
+// POST /api/ai-tutor (uses CF Workers AI, needs the AI binding in Pages settings)
 
-const JSON_HEADERS = {
+const jsonHeaders = {
   'Content-Type': 'application/json; charset=utf-8',
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
@@ -11,7 +8,7 @@ const JSON_HEADERS = {
 };
 
 export async function onRequestOptions() {
-  return new Response(null, { status: 204, headers: JSON_HEADERS });
+  return new Response(null, { status: 204, headers: jsonHeaders });
 }
 
 export async function onRequestPost(context) {
@@ -22,7 +19,7 @@ export async function onRequestPost(context) {
       JSON.stringify({
         error: 'Cloudflare Workers AI binding (AI) is not configured yet.'
       }),
-      { status: 503, headers: JSON_HEADERS }
+      { status: 503, headers: jsonHeaders }
     );
   }
 
@@ -32,7 +29,7 @@ export async function onRequestPost(context) {
   } catch (_) {
     return new Response(JSON.stringify({ error: 'Invalid JSON request.' }), {
       status: 400,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
 
@@ -40,7 +37,7 @@ export async function onRequestPost(context) {
   if (!userMessage) {
     return new Response(JSON.stringify({ error: 'Message is required.' }), {
       status: 400,
-      headers: JSON_HEADERS
+      headers: jsonHeaders
     });
   }
 
@@ -91,15 +88,15 @@ export async function onRequestPost(context) {
     if (!reply) {
       return new Response(JSON.stringify({ error: 'No response from AI model.' }), {
         status: 502,
-        headers: JSON_HEADERS
+        headers: jsonHeaders
       });
     }
 
-    return new Response(JSON.stringify({ reply }), { status: 200, headers: JSON_HEADERS });
+    return new Response(JSON.stringify({ reply }), { status: 200, headers: jsonHeaders });
   } catch (err) {
     return new Response(
       JSON.stringify({ error: 'Workers AI request failed.', detail: String(err?.message || err) }),
-      { status: 502, headers: JSON_HEADERS }
+      { status: 502, headers: jsonHeaders }
     );
   }
 }

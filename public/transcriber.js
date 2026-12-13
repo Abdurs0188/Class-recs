@@ -1,6 +1,6 @@
 (() => {
-  const STORAGE_KEY = 'mahad-transcripts-v1';
-  const PREFS_KEY = 'mahad-transcriber-prefs-v1';
+  const storeKey = 'mahad-transcripts-v1';
+  const prefsKey = 'mahad-transcriber-prefs-v1';
   const $ = id => document.getElementById(id);
 
   const panel = $('transcriberPanel');
@@ -44,10 +44,10 @@
   const termsCountEl = $('arabicTermsCount');
   const termsChipsEl = $('arabicTermsChips');
 
-  // Arabic script regex (Arabic letters, harakat/tashkeel, Arabic punctuation, tatweel)
-  const ARABIC_RUN_RE = /([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[\s،؛؟ـ\-]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*)/g;
-  const ARABIC_CHAR_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
-  const LATIN_CHAR_RE = /[A-Za-z]/g;
+  // arabic letters, harakat, punctuation, tatweel
+  const arRunRe = /([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[\s،؛؟ـ\-]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*)/g;
+  const arCharRe = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+  const latinCharRe = /[A-Za-z]/g;
 
   function readJSON(key, fallback) {
     try {
@@ -91,13 +91,12 @@
     return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
   }
 
-  // State
-  let transcripts = readJSON(STORAGE_KEY, {}) || {};
-  let prefs = readJSON(PREFS_KEY, { collapsed: false, chunkSec: 20 }) || {};
+  let transcripts = readJSON(storeKey, {}) || {};
+  let prefs = readJSON(prefsKey, { collapsed: false, chunkSec: 20 }) || {};
   let currentLesson = window.MAHAD_APP?.getCurrentLesson?.() || null;
   let aiAvailable = false;
 
-  // Active tab-audio capture state
+  // tab-audio capture state
   let isRecording = false;
   let activeStream = null;
   let audioOnlyStream = null;
@@ -121,7 +120,7 @@
   }
 
   function saveTranscripts() {
-    writeJSON(STORAGE_KEY, transcripts);
+    writeJSON(storeKey, transcripts);
   }
 
   function setStatus(text) {
@@ -129,8 +128,8 @@
   }
 
   function isRtlDominant(text) {
-    const ar = (text.match(ARABIC_CHAR_RE) || []).length;
-    const lat = (text.match(LATIN_CHAR_RE) || []).length;
+    const ar = (text.match(arCharRe) || []).length;
+    const lat = (text.match(latinCharRe) || []).length;
     return ar > 0 && ar >= lat * 2.2;
   }
 
@@ -144,13 +143,13 @@
     }
   }
 
-  // Renders mixed English + Arabic text with isolated RTL Arabic spans in the middle of English sentences
+  // wrap arabic runs inside english sentences w/ RTL spans
   function renderBilingualHtml(text, query) {
     const raw = String(text || '');
     if (isRtlDominant(raw)) {
       return highlightQuery(escapeHtml(raw), query);
     }
-    const parts = raw.split(ARABIC_RUN_RE);
+    const parts = raw.split(arRunRe);
     return parts
       .map((part, idx) => {
         if (!part) return '';
@@ -167,7 +166,7 @@
     const seen = new Set();
     const terms = [];
     for (const seg of segments) {
-      const matches = String(seg.text || '').match(ARABIC_RUN_RE);
+      const matches = String(seg.text || '').match(arRunRe);
       if (!matches) continue;
       for (const m of matches) {
         const cleaned = m.replace(/^[،؛؟\-\s]+|[،؛؟\-\s]+$/g, '').trim();
@@ -412,7 +411,7 @@
     }
   }
 
-  // Starts a fresh MediaRecorder cycle so every uploaded chunk has a valid container header
+  // restart MediaRecorder each chunk so every upload has a valid header
   function startRecorderCycle(sourceTag) {
     if (!isRecording || !audioOnlyStream) return;
     const mimeType = pickAudioMimeType();
@@ -522,7 +521,7 @@
     }
   }
 
-  // Upload audio file (.mp3, .m4a, .wav, .webm)
+  // audio file upload (.mp3, .m4a, .wav, .webm)
   uploadAudioInput.addEventListener('change', async e => {
     const file = e.target.files?.[0];
     uploadAudioInput.value = '';
@@ -539,7 +538,7 @@
     await sendAudioBlobToAi(file, '00:00', 'File AI');
   });
 
-  // Polish Arabic script & harakat via free Workers AI
+  // clean up arabic script & harakat w/ Workers AI
   polishBtn.addEventListener('click', async () => {
     const segments = getSegments();
     if (!segments.length) {
@@ -595,7 +594,7 @@
     }
   });
 
-  // Parse pasted text, VTT, or SRT into bilingual segments
+  // parse pasted text / VTT / SRT into segments
   function parsePastedTranscript(raw) {
     const text = String(raw || '').replace(/^\uFEFF/, '').trim();
     if (!text) return [];
@@ -623,7 +622,6 @@
       });
   }
 
-  // Controls
   captureTabBtn.addEventListener('click', startTabAudioCapture);
   transcribeNowBtn.addEventListener('click', () => {
     if (recorder && recorder.state === 'recording') {
@@ -637,13 +635,12 @@
   chunkIntervalSelect.value = String(prefs.chunkSec || 20);
   chunkIntervalSelect.addEventListener('change', () => {
     prefs.chunkSec = Number(chunkIntervalSelect.value) || 20;
-    writeJSON(PREFS_KEY, prefs);
+    writeJSON(prefsKey, prefs);
   });
 
-  // Collapse / expand
   function setCollapsed(collapsed) {
     prefs.collapsed = collapsed;
-    writeJSON(PREFS_KEY, prefs);
+    writeJSON(prefsKey, prefs);
     bodyEl.hidden = collapsed;
     toggleBodyBtn.setAttribute('aria-expanded', String(!collapsed));
     toggleBodyBtn.textContent = collapsed ? '▸ Show' : '▾ Hide';
@@ -657,7 +654,6 @@
   }
   openBtn?.addEventListener('click', openAndFocusTranscriber);
 
-  // Paste box
   pasteBtn.addEventListener('click', () => {
     pasteBox.hidden = !pasteBox.hidden;
     if (!pasteBox.hidden) pasteInput.focus();
@@ -688,7 +684,6 @@
     toast(`Added ${parsed.length} bilingual line${parsed.length === 1 ? '' : 's'}`);
   });
 
-  // Search
   searchInput.addEventListener('input', renderFeed);
 
   // Segment actions (edit, add to notes, delete)
@@ -727,7 +722,7 @@
     }
   });
 
-  // Click an extracted Arabic term -> ask Arabic AI Tutor
+  // click arabic term -> ask tutor
   termsChipsEl.addEventListener('click', e => {
     const chip = e.target.closest('.arabic-term-chip');
     if (!chip) return;
@@ -828,7 +823,6 @@
     setStatus('Cleared');
   });
 
-  // Sync when lesson changes
   window.addEventListener('mahad:lesson-change', e => {
     if (isRecording) stopAllCapture();
     currentLesson = e.detail?.video || null;
@@ -839,7 +833,7 @@
     setStatus(count ? `${count} line${count === 1 ? '' : 's'} saved` : 'Ready');
   });
 
-  // Expose public hooks for app.js (shortcuts + backup)
+  // hooks for app.js (shortcuts + backup)
   window.MAHAD_TRANSCRIBER = {
     open: openAndFocusTranscriber,
     toggle: () => {
@@ -847,7 +841,7 @@
       else setCollapsed(true);
     },
     reloadFromStorage: () => {
-      transcripts = readJSON(STORAGE_KEY, {}) || {};
+      transcripts = readJSON(storeKey, {}) || {};
       renderFeed();
     }
   };

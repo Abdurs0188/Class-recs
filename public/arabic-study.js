@@ -41,9 +41,7 @@
     btn.addEventListener('click', () => switchStudioTab(btn.dataset.studioTab));
   });
 
-  // =========================================================================
-  // 1. FREE ARABIC AI TUTOR (Cloudflare Workers AI + Smart Built-in Fallback)
-  // =========================================================================
+  // 1. Arabic AI tutor (Workers AI w/ offline fallback)
   const tutorMessages = $('tutorMessages');
   const tutorForm = $('tutorForm');
   const tutorInput = $('tutorInput');
@@ -52,7 +50,7 @@
   let chatHistory = [];
 
   function formatTutorText(text) {
-    // Highlight lines containing substantial Arabic script with crisp Amiri RTL styling
+    // style lines that are mostly arabic w/ Amiri RTL
     return esc(text).split('\n').map(line => {
       const hasArabic = /[\u0600-\u06FF]{2,}/.test(line);
       const mostlyArabic = hasArabic && !/[a-zA-Z]{6,}/.test(line);
@@ -77,20 +75,18 @@
   }
   window.addEventListener('mahad:lesson-change', updateTutorContext);
 
-  // Welcome message
   appendChatMsg(
     'assistant',
     'السَّلَامُ عَلَيْكُمْ!\nI am your free Arabic Study Tutor for Lugha, Sarf, Nahw, and Fiqh.\n\nTap any quick button above, ask me to explain your current lesson, conjugate a verb, or break down an Arabic sentence (I\'rab).'
   );
 
-  // Built-in curriculum-aware Arabic fallback engine (100% free, instant, offline-ready)
+  // offline fallback when Workers AI isnt available
   function builtInArabicTutor(userMsg, lesson) {
     const q = userMsg.toLowerCase();
     const cat = lesson?.category || 'Lugha Class';
     const title = lesson?.title || '';
     const desc = lesson?.description || '';
 
-    // I'rab breakdown
     if (q.includes('irab') || q.includes("i'rab") || q.includes('إعراب') || q.includes('ذَهَبَ الطَّالِبُ')) {
       return [
         'Here is a step-by-step I\'rab (إِعْرَاب) breakdown:',
@@ -106,7 +102,6 @@
       ].join('\n');
     }
 
-    // Quiz request
     if (q.includes('quiz') || q.includes('test me') || q.includes('practice')) {
       if (cat.includes('Sarf')) {
         return [
@@ -152,7 +147,6 @@
       ].join('\n');
     }
 
-    // Example sentences
     if (q.includes('example') || q.includes('sentence')) {
       return [
         `4 Vowelized Arabic Examples (${cat}):`,
@@ -171,7 +165,6 @@
       ].join('\n');
     }
 
-    // Explain current lesson
     if (q.includes('explain') || q.includes('this lesson') || q.includes('summary')) {
       const parts = [`Study Guide for: ${cat} — ${title}`];
       if (desc) parts.push(`Lesson Topics: ${desc}`);
@@ -206,7 +199,6 @@
       return parts.join('\n');
     }
 
-    // Default helpful response
     return [
       `Great question about "${userMsg}"!`,
       '',
@@ -280,10 +272,8 @@
     sendTutorMessage('Explain the key Arabic concepts in this lesson simply with vowelized examples.');
   });
 
-  // =========================================================================
-  // 2. INTERACTIVE SARF VERB CONJUGATOR (Form I Triliteral)
-  // =========================================================================
-  const SARF_PRESETS = [
+  // 2. Sarf verb conjugator (Form I)
+  const sarfPresets = [
     { root: 'فعل', pattern: 'a-a', meaning: 'to do' },
     { root: 'ذهب', pattern: 'a-a', meaning: 'to go' },
     { root: 'كتب', pattern: 'a-u', meaning: 'to write' },
@@ -301,7 +291,7 @@
   let activeSarf = { root: 'ذهب', pattern: 'a-a', meaning: 'to go' };
   let activeTense = 'past';
 
-  const VOWEL = { a: 'َ', u: 'ُ', i: 'ِ' };
+  const vowels = { a: 'َ', u: 'ُ', i: 'ِ' };
 
   function extractRootLetters(str) {
     const clean = (str || '').replace(/[^\u0621-\u064A]/g, '');
@@ -311,8 +301,8 @@
   function conjugateVerb(rootStr, pattern) {
     const [r1, r2, r3] = extractRootLetters(rootStr);
     const [pV, mV] = (pattern || 'a-a').split('-');
-    const pastMid = VOWEL[pV] || 'َ';
-    const presMid = VOWEL[mV] || 'َ';
+    const pastMid = vowels[pV] || 'َ';
+    const presMid = vowels[mV] || 'َ';
     const impHamza = mV === 'u' ? 'اُ' : 'اِ';
 
     const pastBase = `${r1}َ${r2}${pastMid}`;
@@ -363,7 +353,7 @@
   function renderSarfPresets() {
     const host = $('sarfPresets');
     host.innerHTML = '';
-    SARF_PRESETS.forEach(item => {
+    sarfPresets.forEach(item => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sarf-preset-btn' + (activeSarf.root === item.root ? ' active' : '');
@@ -465,10 +455,8 @@
   renderSarfPresets();
   renderSarfOutput();
 
-  // =========================================================================
-  // 3. NAHW & I'RAB QUICK REFERENCE
-  // =========================================================================
-  const NAHW_RULES = [
+  // 3. Nahw & I'rab quick ref
+  const nahwRules = [
     {
       title: 'Jumlah Ismiyyah (Nominal Sentence)',
       arTitle: 'الجُمْلَةُ الاسْمِيَّةُ',
@@ -529,7 +517,7 @@
 
   function renderNahwCards(filter = '') {
     const q = filter.trim().toLowerCase();
-    const list = NAHW_RULES.filter(r =>
+    const list = nahwRules.filter(r =>
       !q || `${r.title} ${r.arTitle} ${r.desc} ${r.exampleAr} ${r.exampleEn}`.toLowerCase().includes(q)
     );
     $('nahwCards').innerHTML = list.length ? list.map(r => `
@@ -550,10 +538,8 @@
   $('nahwSearchInput').addEventListener('input', e => renderNahwCards(e.target.value));
   renderNahwCards();
 
-  // =========================================================================
-  // 4. ARABIC FLASHCARDS & MULTIPLE-CHOICE QUIZ
-  // =========================================================================
-  const BASE_FLASHCARDS = [
+  // 4. Flashcards & quiz
+  const baseCards = [
     { id: 'l1', deck: 'Lugha Class', ar: 'هٰؤُلَاءِ', translit: 'hā\'ulā\'i', meaning: 'These (human plural)', exAr: 'هٰؤُلَاءِ طُلَّابٌ جُدُدٌ', exEn: 'These are new students.' },
     { id: 'l2', deck: 'Lugha Class', ar: 'أُولٰئِكَ', translit: 'ulā\'ika', meaning: 'Those (human plural)', exAr: 'أُولٰئِكَ مُهَنْدِسُونَ', exEn: 'Those are engineers.' },
     { id: 'l3', deck: 'Lugha Class', ar: 'بَعْضُ', translit: 'ba\'ḍu', meaning: 'Some of', exAr: 'بَعْضُهُمْ طُلَّابٌ', exEn: 'Some of them are students.' },
@@ -588,7 +574,7 @@
   let fcMode = 'cards';
 
   function getActiveCards() {
-    const all = [...BASE_FLASHCARDS, ...customCards];
+    const all = [...baseCards, ...customCards];
     if (fcDeck === 'all') return all;
     return all.filter(c => c.deck === fcDeck);
   }
