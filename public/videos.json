@@ -15,7 +15,8 @@
       "date": "Saturday, December 12, 2026",
       "durationMinutes": 91,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=139749&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1797041740095"
     },
     {
       "id": "139726",
@@ -24,7 +25,8 @@
       "date": "Thursday, December 10, 2026",
       "durationMinutes": 39,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=139726&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1796921332534"
     },
     {
       "id": "139191",
@@ -33,7 +35,8 @@
       "date": "Saturday, December 5, 2026",
       "durationMinutes": 51,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=139191&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1796440459387"
     },
     {
       "id": "139725",
@@ -42,7 +45,8 @@
       "date": "Thursday, December 10, 2026",
       "durationMinutes": 34,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=139725&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1796918376103"
     },
     {
       "id": "139371",
@@ -51,7 +55,8 @@
       "date": "Sunday, December 6, 2026",
       "durationMinutes": 71,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=139371&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1796529619237"
     },
     {
       "id": "139730",
@@ -60,7 +65,8 @@
       "date": "Thursday, December 10, 2026",
       "durationMinutes": 75,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=139730&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1796923718758"
     },
     {
       "id": "139367",
@@ -69,7 +75,8 @@
       "date": "Sunday, December 6, 2026",
       "durationMinutes": 78,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=139367&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1796524352173"
     },
     {
       "id": "139004",
@@ -78,7 +85,8 @@
       "date": "Thursday, December 3, 2026",
       "durationMinutes": 35,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=139004&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1796316474636"
     },
     {
       "id": "137948",
@@ -87,7 +95,8 @@
       "date": "Friday, November 27, 2026",
       "durationMinutes": 40,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=137948&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1795838550592"
     },
     {
       "id": "137802",
@@ -96,7 +105,8 @@
       "date": "Thursday, November 26, 2026",
       "durationMinutes": 37,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=137802&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1795711877878"
     },
     {
       "id": "136716",
@@ -105,7 +115,8 @@
       "date": "Friday, November 20, 2026",
       "durationMinutes": 37,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=136716&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1795233740189"
     },
     {
       "id": "136586",
@@ -114,7 +125,8 @@
       "date": "Thursday, November 19, 2026",
       "durationMinutes": 43,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=136586&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1795106706398"
     },
     {
       "id": "135526",
@@ -123,7 +135,8 @@
       "date": "Friday, November 13, 2026",
       "durationMinutes": 43,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=135526&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1794628906797"
     },
     {
       "id": "135377",
@@ -132,7 +145,8 @@
       "date": "Thursday, November 12, 2026",
       "durationMinutes": 41,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=135377&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1794501903008"
     },
     {
       "id": "134264",
@@ -141,7 +155,8 @@
       "date": "Friday, November 6, 2026",
       "durationMinutes": 43,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=134264&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1794023220461"
     },
     {
       "id": "134099",
@@ -150,7 +165,8 @@
       "date": "Thursday, November 5, 2026",
       "durationMinutes": 42,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=134099&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1793897223402"
     },
     {
       "id": "132230",
@@ -159,7 +175,8 @@
       "date": "Saturday, October 24, 2026",
       "durationMinutes": 36,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=132230&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1792814528547"
     },
     {
       "id": "132074",
@@ -168,7 +185,8 @@
       "date": "Thursday, October 22, 2026",
       "durationMinutes": 34,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=132074&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1792687500861"
     },
     {
       "id": "131093",
@@ -177,7 +195,8 @@
       "date": "Friday, October 16, 2026",
       "durationMinutes": 39,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=131093&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1792209594430"
     },
     {
       "id": "130926",
@@ -186,7 +205,8 @@
       "date": "Thursday, October 15, 2026",
       "durationMinutes": 43,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=130926&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1792082910546"
     },
     {
       "id": "129934",
@@ -195,7 +215,8 @@
       "date": "Saturday, October 10, 2026",
       "durationMinutes": 38,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=129934&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1791605067898"
     },
     {
       "id": "129791",
@@ -204,7 +225,8 @@
       "date": "Thursday, October 8, 2026",
       "durationMinutes": 44,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=129791&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1791477816650"
     },
     {
       "id": "128779",
@@ -213,7 +235,8 @@
       "date": "Saturday, October 3, 2026",
       "durationMinutes": 31,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=128779&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1791000292002"
     },
     {
       "id": "128591",
@@ -222,7 +245,8 @@
       "date": "Thursday, October 1, 2026",
       "durationMinutes": 43,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=128591&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1790873118028"
     },
     {
       "id": "127568",
@@ -231,7 +255,8 @@
       "date": "Saturday, September 26, 2026",
       "durationMinutes": 42,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=127568&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1790395524536"
     },
     {
       "id": "127381",
@@ -240,7 +265,8 @@
       "date": "Thursday, September 24, 2026",
       "durationMinutes": 38,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=127381&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1790268505713"
     },
     {
       "id": "126293",
@@ -249,7 +275,8 @@
       "date": "Saturday, September 19, 2026",
       "durationMinutes": 39,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=126293&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1789790556312"
     },
     {
       "id": "125077",
@@ -258,7 +285,8 @@
       "date": "Saturday, September 12, 2026",
       "durationMinutes": 43,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=125077&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1789185863964"
     },
     {
       "id": "124891",
@@ -267,7 +295,8 @@
       "date": "Thursday, September 10, 2026",
       "durationMinutes": 42,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=124891&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1789058711715"
     },
     {
       "id": "123978",
@@ -276,7 +305,8 @@
       "date": "Saturday, September 5, 2026",
       "durationMinutes": 33,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=123978&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1788580942929"
     },
     {
       "id": "123809",
@@ -285,7 +315,8 @@
       "date": "Thursday, September 3, 2026",
       "durationMinutes": 45,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=123809&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1788453223828"
     },
     {
       "id": "122904",
@@ -294,7 +325,8 @@
       "date": "Saturday, August 29, 2026",
       "durationMinutes": 87,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=122904&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1787976253870"
     },
     {
       "id": "122750",
@@ -303,7 +335,8 @@
       "date": "Thursday, August 27, 2026",
       "durationMinutes": 47,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=122750&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1787849126749"
     },
     {
       "id": "121837",
@@ -312,7 +345,8 @@
       "date": "Friday, August 21, 2026",
       "durationMinutes": 46,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=121837&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1787371193862"
     },
     {
       "id": "121661",
@@ -321,7 +355,8 @@
       "date": "Thursday, August 20, 2026",
       "durationMinutes": 44,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=121661&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1787243905299"
     },
     {
       "id": "120743",
@@ -330,7 +365,8 @@
       "date": "Friday, August 14, 2026",
       "durationMinutes": 42,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=120743&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1786766284680"
     },
     {
       "id": "120575",
@@ -339,7 +375,8 @@
       "date": "Thursday, August 13, 2026",
       "durationMinutes": 41,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=120575&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1786639552586"
     },
     {
       "id": "119851",
@@ -348,7 +385,8 @@
       "date": "Saturday, August 8, 2026",
       "durationMinutes": 34,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=119851&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1786161776867"
     },
     {
       "id": "119731",
@@ -357,7 +395,8 @@
       "date": "Thursday, August 6, 2026",
       "durationMinutes": 38,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1894&rid=119731&rtype=presentation",
-      "category": "Lugha Class"
+      "category": "Lugha Class",
+      "bbbId": "3e1175bfac265cd8ea989484e1e4b47e73490402-1786034863500"
     },
     {
       "id": "137946",
@@ -366,7 +405,8 @@
       "date": "Friday, November 27, 2026",
       "durationMinutes": 59,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=137946&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1795833004311"
     },
     {
       "id": "136714",
@@ -375,7 +415,8 @@
       "date": "Friday, November 20, 2026",
       "durationMinutes": 80,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=136714&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1795228342514"
     },
     {
       "id": "135525",
@@ -384,7 +425,8 @@
       "date": "Friday, November 13, 2026",
       "durationMinutes": 81,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=135525&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1794623348994"
     },
     {
       "id": "134262",
@@ -393,7 +435,8 @@
       "date": "Friday, November 6, 2026",
       "durationMinutes": 85,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=134262&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1794018612128"
     },
     {
       "id": "132229",
@@ -402,7 +445,8 @@
       "date": "Friday, October 23, 2026",
       "durationMinutes": 90,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=132229&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1792808995147"
     },
     {
       "id": "131087",
@@ -411,7 +455,8 @@
       "date": "Friday, October 16, 2026",
       "durationMinutes": 81,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=131087&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1792204092956"
     },
     {
       "id": "129932",
@@ -420,7 +465,8 @@
       "date": "Friday, October 9, 2026",
       "durationMinutes": 78,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=129932&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1791599441167"
     },
     {
       "id": "128776",
@@ -429,7 +475,8 @@
       "date": "Friday, October 2, 2026",
       "durationMinutes": 87,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=128776&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1790994597735"
     },
     {
       "id": "127565",
@@ -438,7 +485,8 @@
       "date": "Friday, September 25, 2026",
       "durationMinutes": 87,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=127565&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1790389798359"
     },
     {
       "id": "126290",
@@ -447,7 +495,8 @@
       "date": "Friday, September 18, 2026",
       "durationMinutes": 88,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=126290&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1789784899418"
     },
     {
       "id": "125075",
@@ -456,7 +505,8 @@
       "date": "Friday, September 11, 2026",
       "durationMinutes": 87,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=125075&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1789179590877"
     },
     {
       "id": "123977",
@@ -465,7 +515,8 @@
       "date": "Friday, September 4, 2026",
       "durationMinutes": 92,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=123977&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1788575034640"
     },
     {
       "id": "122902",
@@ -474,7 +525,8 @@
       "date": "Friday, August 28, 2026",
       "durationMinutes": 80,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=122902&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1787970475000"
     },
     {
       "id": "122762",
@@ -483,7 +535,8 @@
       "date": "Thursday, August 27, 2026",
       "durationMinutes": 0,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=122762&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1787852470829"
     },
     {
       "id": "121832",
@@ -492,7 +545,8 @@
       "date": "Friday, August 21, 2026",
       "durationMinutes": 83,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=121832&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1787365364810"
     },
     {
       "id": "120742",
@@ -501,7 +555,8 @@
       "date": "Friday, August 14, 2026",
       "durationMinutes": 89,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=120742&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1786760908930"
     },
     {
       "id": "119842",
@@ -510,7 +565,8 @@
       "date": "Friday, August 7, 2026",
       "durationMinutes": 89,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1893&rid=119842&rtype=presentation",
-      "category": "Fiqh Class"
+      "category": "Fiqh Class",
+      "bbbId": "9fef6b2ff69b2fa9e8c3593f1a9ab8bc65787813-1786155739495"
     },
     {
       "id": "139013",
@@ -519,7 +575,8 @@
       "date": "Thursday, December 3, 2026",
       "durationMinutes": 76,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=139013&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1796318823980"
     },
     {
       "id": "137809",
@@ -528,7 +585,8 @@
       "date": "Thursday, November 26, 2026",
       "durationMinutes": 74,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=137809&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1795714398875"
     },
     {
       "id": "136594",
@@ -537,7 +595,8 @@
       "date": "Thursday, November 19, 2026",
       "durationMinutes": 75,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=136594&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1795109268192"
     },
     {
       "id": "135697",
@@ -546,7 +605,8 @@
       "date": "Saturday, November 14, 2026",
       "durationMinutes": 79,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=135697&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1794709910570"
     },
     {
       "id": "135382",
@@ -555,7 +615,8 @@
       "date": "Thursday, November 12, 2026",
       "durationMinutes": 71,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=135382&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1794504601191"
     },
     {
       "id": "134457",
@@ -564,7 +625,8 @@
       "date": "Saturday, November 7, 2026",
       "durationMinutes": 85,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=134457&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1794105018767"
     },
     {
       "id": "132400",
@@ -573,7 +635,8 @@
       "date": "Saturday, October 24, 2026",
       "durationMinutes": 4,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=132400&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1792895427272"
     },
     {
       "id": "132080",
@@ -582,7 +645,8 @@
       "date": "Thursday, October 22, 2026",
       "durationMinutes": 76,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=132080&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1792690149323"
     },
     {
       "id": "131244",
@@ -591,7 +655,8 @@
       "date": "Saturday, October 17, 2026",
       "durationMinutes": 80,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=131244&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1792290494316"
     },
     {
       "id": "130932",
@@ -600,7 +665,8 @@
       "date": "Thursday, October 15, 2026",
       "durationMinutes": 76,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=130932&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1792085717437"
     },
     {
       "id": "129802",
@@ -609,7 +675,8 @@
       "date": "Thursday, October 8, 2026",
       "durationMinutes": 69,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=129802&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1791481008304"
     },
     {
       "id": "128951",
@@ -618,7 +685,8 @@
       "date": "Saturday, October 3, 2026",
       "durationMinutes": 60,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=128951&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1791081006515"
     },
     {
       "id": "128601",
@@ -627,7 +695,8 @@
       "date": "Thursday, October 1, 2026",
       "durationMinutes": 67,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=128601&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1790875704050"
     },
     {
       "id": "127747",
@@ -636,7 +705,8 @@
       "date": "Saturday, September 26, 2026",
       "durationMinutes": 80,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=127747&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1790476194930"
     },
     {
       "id": "127387",
@@ -645,7 +715,8 @@
       "date": "Thursday, September 24, 2026",
       "durationMinutes": 65,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=127387&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1790271025982"
     },
     {
       "id": "126499",
@@ -654,7 +725,8 @@
       "date": "Saturday, September 19, 2026",
       "durationMinutes": 66,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=126499&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1789871481970"
     },
     {
       "id": "126083",
@@ -663,7 +735,8 @@
       "date": "Thursday, September 17, 2026",
       "durationMinutes": 83,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=126083&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1789665416719"
     },
     {
       "id": "125202",
@@ -672,7 +745,8 @@
       "date": "Saturday, September 12, 2026",
       "durationMinutes": 78,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=125202&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1789266568150"
     },
     {
       "id": "124900",
@@ -681,7 +755,8 @@
       "date": "Thursday, September 10, 2026",
       "durationMinutes": 80,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=124900&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1789061263123"
     },
     {
       "id": "124053",
@@ -690,7 +765,8 @@
       "date": "Saturday, September 5, 2026",
       "durationMinutes": 84,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=124053&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1788661598867"
     },
     {
       "id": "123818",
@@ -699,7 +775,8 @@
       "date": "Thursday, September 3, 2026",
       "durationMinutes": 78,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=123818&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1788455869727"
     },
     {
       "id": "122998",
@@ -708,7 +785,8 @@
       "date": "Saturday, August 29, 2026",
       "durationMinutes": 84,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=122998&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1788056633996"
     },
     {
       "id": "122759",
@@ -717,7 +795,8 @@
       "date": "Thursday, August 27, 2026",
       "durationMinutes": 76,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=122759&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1787851777140"
     },
     {
       "id": "121917",
@@ -726,7 +805,8 @@
       "date": "Saturday, August 22, 2026",
       "durationMinutes": 80,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=121917&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1787452024838"
     },
     {
       "id": "121668",
@@ -735,7 +815,8 @@
       "date": "Thursday, August 20, 2026",
       "durationMinutes": 75,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=121668&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1787247089713"
     },
     {
       "id": "120834",
@@ -744,7 +825,8 @@
       "date": "Saturday, August 15, 2026",
       "durationMinutes": 58,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=120834&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1786847171053"
     },
     {
       "id": "120580",
@@ -753,7 +835,8 @@
       "date": "Thursday, August 13, 2026",
       "durationMinutes": 79,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=120580&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1786642033752"
     },
     {
       "id": "119940",
@@ -762,7 +845,8 @@
       "date": "Saturday, August 8, 2026",
       "durationMinutes": 72,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=119940&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1786242259826"
     },
     {
       "id": "119737",
@@ -771,7 +855,8 @@
       "date": "Thursday, August 6, 2026",
       "durationMinutes": 76,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1892&rid=119737&rtype=presentation",
-      "category": "Nahw Class"
+      "category": "Nahw Class",
+      "bbbId": "272f43ad0e82c3c98a2e6caa743d945b9cf28a1a-1786037547284"
     },
     {
       "id": "139000",
@@ -780,7 +865,8 @@
       "date": "Thursday, December 3, 2026",
       "durationMinutes": 35,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=139000&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1796313648303"
     },
     {
       "id": "138113",
@@ -789,7 +875,8 @@
       "date": "Saturday, November 28, 2026",
       "durationMinutes": 71,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=138113&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1795921201147"
     },
     {
       "id": "137949",
@@ -798,7 +885,8 @@
       "date": "Friday, November 27, 2026",
       "durationMinutes": 44,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=137949&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1795841302522"
     },
     {
       "id": "137795",
@@ -807,7 +895,8 @@
       "date": "Thursday, November 26, 2026",
       "durationMinutes": 44,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=137795&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1795708770222"
     },
     {
       "id": "136899",
@@ -816,7 +905,8 @@
       "date": "Saturday, November 21, 2026",
       "durationMinutes": 30,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=136899&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1795315839702"
     },
     {
       "id": "136581",
@@ -825,7 +915,8 @@
       "date": "Thursday, November 19, 2026",
       "durationMinutes": 44,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=136581&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1795104097294"
     },
     {
       "id": "135700",
@@ -834,7 +925,8 @@
       "date": "Saturday, November 14, 2026",
       "durationMinutes": 42,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=135700&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1794714897460"
     },
     {
       "id": "135375",
@@ -843,7 +935,8 @@
       "date": "Thursday, November 12, 2026",
       "durationMinutes": 43,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=135375&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1794499307813"
     },
     {
       "id": "134265",
@@ -852,7 +945,8 @@
       "date": "Friday, November 6, 2026",
       "durationMinutes": 29,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=134265&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1794026897725"
     },
     {
       "id": "134107",
@@ -861,7 +955,8 @@
       "date": "Thursday, November 5, 2026",
       "durationMinutes": 56,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=134107&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1793900055393"
     },
     {
       "id": "134089",
@@ -870,7 +965,8 @@
       "date": "Thursday, November 5, 2026",
       "durationMinutes": 40,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=134089&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1793894435077"
     },
     {
       "id": "132231",
@@ -879,7 +975,8 @@
       "date": "Saturday, October 24, 2026",
       "durationMinutes": 39,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=132231&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1792817064318"
     },
     {
       "id": "132065",
@@ -888,7 +985,8 @@
       "date": "Thursday, October 22, 2026",
       "durationMinutes": 42,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=132065&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1792684527052"
     },
     {
       "id": "131248",
@@ -897,7 +995,8 @@
       "date": "Sunday, October 18, 2026",
       "durationMinutes": 50,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=131248&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1792296069716"
     },
     {
       "id": "131095",
@@ -906,7 +1005,8 @@
       "date": "Saturday, October 17, 2026",
       "durationMinutes": 40,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=131095&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1792212444630"
     },
     {
       "id": "130919",
@@ -915,7 +1015,8 @@
       "date": "Thursday, October 15, 2026",
       "durationMinutes": 39,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=130919&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1792079954215"
     },
     {
       "id": "130090",
@@ -924,7 +1025,8 @@
       "date": "Saturday, October 10, 2026",
       "durationMinutes": 44,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=130090&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1791691012988"
     },
     {
       "id": "129935",
@@ -933,7 +1035,8 @@
       "date": "Saturday, October 10, 2026",
       "durationMinutes": 36,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=129935&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1791607125553"
     },
     {
       "id": "129781",
@@ -942,7 +1045,8 @@
       "date": "Thursday, October 8, 2026",
       "durationMinutes": 42,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=129781&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1791475336837"
     },
     {
       "id": "128581",
@@ -951,7 +1055,8 @@
       "date": "Thursday, October 1, 2026",
       "durationMinutes": 41,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=128581&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1790870052933"
     },
     {
       "id": "127749",
@@ -960,7 +1065,8 @@
       "date": "Sunday, September 27, 2026",
       "durationMinutes": 66,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=127749&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1790481625612"
     },
     {
       "id": "127570",
@@ -969,7 +1075,8 @@
       "date": "Saturday, September 26, 2026",
       "durationMinutes": 48,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=127570&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1790398136928"
     },
     {
       "id": "127372",
@@ -978,7 +1085,8 @@
       "date": "Thursday, September 24, 2026",
       "durationMinutes": 43,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=127372&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1790265667465"
     },
     {
       "id": "126296",
@@ -987,7 +1095,8 @@
       "date": "Saturday, September 19, 2026",
       "durationMinutes": 46,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=126296&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1789793289088"
     },
     {
       "id": "126073",
@@ -996,7 +1105,8 @@
       "date": "Thursday, September 17, 2026",
       "durationMinutes": 64,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=126073&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1789660881746"
     },
     {
       "id": "125209",
@@ -1005,7 +1115,8 @@
       "date": "Saturday, September 12, 2026",
       "durationMinutes": 68,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=125209&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1789271985482"
     },
     {
       "id": "125078",
@@ -1014,7 +1125,8 @@
       "date": "Saturday, September 12, 2026",
       "durationMinutes": 45,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=125078&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1789188036582"
     },
     {
       "id": "124869",
@@ -1023,7 +1135,8 @@
       "date": "Thursday, September 10, 2026",
       "durationMinutes": 44,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=124869&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1789049561729"
     },
     {
       "id": "124055",
@@ -1032,7 +1145,8 @@
       "date": "Sunday, September 6, 2026",
       "durationMinutes": 50,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=124055&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1788667377612"
     },
     {
       "id": "123979",
@@ -1041,7 +1155,8 @@
       "date": "Saturday, September 5, 2026",
       "durationMinutes": 43,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=123979&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1788583516477"
     },
     {
       "id": "123805",
@@ -1050,7 +1165,8 @@
       "date": "Thursday, September 3, 2026",
       "durationMinutes": 40,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=123805&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1788451252338"
     },
     {
       "id": "121919",
@@ -1059,7 +1175,8 @@
       "date": "Sunday, August 23, 2026",
       "durationMinutes": 90,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=121919&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1787457640546"
     },
     {
       "id": "121842",
@@ -1068,7 +1185,8 @@
       "date": "Saturday, August 22, 2026",
       "durationMinutes": 40,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=121842&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1787373702922"
     },
     {
       "id": "121655",
@@ -1077,7 +1195,8 @@
       "date": "Thursday, August 20, 2026",
       "durationMinutes": 45,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=121655&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1787241288896"
     },
     {
       "id": "120836",
@@ -1086,7 +1205,8 @@
       "date": "Sunday, August 16, 2026",
       "durationMinutes": 79,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=120836&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1786852803152"
     },
     {
       "id": "120746",
@@ -1095,7 +1215,8 @@
       "date": "Saturday, August 15, 2026",
       "durationMinutes": 50,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=120746&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1786769206249"
     },
     {
       "id": "120563",
@@ -1104,7 +1225,8 @@
       "date": "Thursday, August 13, 2026",
       "durationMinutes": 43,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=120563&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1786635928933"
     },
     {
       "id": "119942",
@@ -1113,7 +1235,8 @@
       "date": "Sunday, August 9, 2026",
       "durationMinutes": 76,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=119942&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1786248132827"
     },
     {
       "id": "119855",
@@ -1122,7 +1245,8 @@
       "date": "Saturday, August 8, 2026",
       "durationMinutes": 40,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=119855&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1786164330292"
     },
     {
       "id": "119730",
@@ -1131,7 +1255,8 @@
       "date": "Thursday, August 6, 2026",
       "durationMinutes": 39,
       "url": "https://campus.emahad.org/mod/bigbluebuttonbn/bbb_view.php?action=play&bn=1890&rid=119730&rtype=presentation",
-      "category": "Sarf Class"
+      "category": "Sarf Class",
+      "bbbId": "5abab9456cbf6082958dd123e572951b68123248-1786031434439"
     }
   ],
   "lastSyncedAt": "2026-12-12T16:28:42.909Z"
