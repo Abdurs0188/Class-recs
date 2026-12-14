@@ -1318,11 +1318,21 @@
     $('playerPlaceholder').hidden = false;
   });
 
-  // download class slides (asks format on 1st click, saves to ui settings)
+  // isolate each SVG as a data-URI <img> so <defs> glyph IDs never collide across slides
+  function svgToDataUri(svgText) {
+    const bytes = new TextEncoder().encode(String(svgText || ''));
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+    }
+    return `data:image/svg+xml;base64,${btoa(bin)}`;
+  }
+
   function buildSlidesHtml(video, slides) {
     const title = esc(`${video.category || 'Class'} — ${video.title || 'Slides'}`);
     const pages = slides.map((s, idx) =>
-      `<section class="slide" aria-label="Slide ${idx + 1}">${s.svg}</section>`
+      `<section class="slide" aria-label="Slide ${idx + 1}"><img src="${svgToDataUri(s.svg)}" alt="Slide ${idx + 1}"></section>`
     ).join('\n');
     return `<!doctype html>
 <html lang="en">
@@ -1334,12 +1344,12 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; background: #111827; }
     .slide { width: 100%; max-width: 1120px; margin: 16px auto; background: #fff; box-shadow: 0 12px 32px rgba(0,0,0,.35); overflow: hidden; }
-    .slide svg { display: block; width: 100%; height: auto; }
+    .slide img { display: block; width: 100%; height: auto; }
     @media print {
       html, body { background: #fff; }
-      .slide { max-width: none; width: 960pt; height: 540pt; margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+      .slide { max-width: none; width: 960pt; height: 540pt; margin: 0; box-shadow: none; display: flex; align-items: center; justify-content: center; page-break-after: always; break-after: page; }
       .slide:last-child { page-break-after: auto; break-after: auto; }
-      .slide svg { width: 960pt; height: 540pt; }
+      .slide img { width: 100%; height: 100%; object-fit: contain; }
     }
   </style>
 </head>
@@ -1394,6 +1404,8 @@ ${pages}
         doc.open();
         doc.write(htmlDoc);
         doc.close();
+        const imgs = Array.from(doc.images || []);
+        await Promise.all(imgs.map(img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {})));
         setTimeout(() => {
           try {
             iframe.contentWindow.focus();
@@ -1402,7 +1414,7 @@ ${pages}
             showToast('Use Ctrl+P to save the slides as PDF.');
           }
           setTimeout(() => iframe.remove(), 60000);
-        }, 200);
+        }, 120);
         showToast(`Ready to save ${payload.count} slide(s) as PDF.`);
       }
     } catch (_) {
