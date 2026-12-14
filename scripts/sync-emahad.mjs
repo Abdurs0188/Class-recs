@@ -294,6 +294,44 @@ async function enrichWithAi(newVideos) {
   return newVideos;
 }
 
+async function resolveBbbId(viewUrl) {
+  if (!viewUrl) return null;
+  try {
+    const res = await fetch(viewUrl, {
+      headers: {
+        'User-Agent': 'Mahad-Course-Player-Sync/1.0',
+        ...(jar.header() ? { Cookie: jar.header() } : {})
+      },
+      redirect: 'manual'
+    });
+    const loc = res.headers.get('location') || '';
+    const m = loc.match(/\/playback\/presentation\/[^/]+\/([a-z0-9-]+)(?:[/?#]|$)/i);
+    return m ? m[1] : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function resolveMissingBbbIds(list) {
+  const missing = list.filter(v => !v.bbbId && v.url);
+  if (!missing.length) return 0;
+  let resolved = 0;
+  const batchSize = 15;
+  for (let i = 0; i < missing.length; i += batchSize) {
+    const chunk = missing.slice(i, i + batchSize);
+    await Promise.all(
+      chunk.map(async v => {
+        const id = await resolveBbbId(v.url);
+        if (id) {
+          v.bbbId = id;
+          resolved++;
+        }
+      })
+    );
+  }
+  return resolved;
+}
+
 async function main() {
   const username = process.env.EMAHAD_USERNAME;
   const password = process.env.EMAHAD_PASSWORD;
@@ -337,20 +375,28 @@ async function main() {
     console.log(`   -> Found ${recs.length} total, ${addedForClass} new.`);
   }
 
-  if (!newlyFound.length) {
-    console.log('No new recordings found this week. Catalog is already up to date.');
+  if (newlyFound.length) {
+    await enrichWithAi(newlyFound);
+  }
+
+  const allVideos = [...newlyFound, ...library.videos];
+  const resolvedCount = await resolveMissingBbbIds(allVideos);
+  if (resolvedCount > 0) {
+    console.log(`Resolved bbbId for ${resolvedCount} recording(s).`);
+  }
+
+  if (!newlyFound.length && !resolvedCount) {
+    console.log('No new recordings or missing slide IDs found. Catalog is up to date.');
     return;
   }
 
-  await enrichWithAi(newlyFound);
-
   // update timestamp and write videos.json + videos.js
-  library.lastSyncedAt = new Date().toISOString();
-  library.videos = [...newlyFound, ...library.videos];
+  if (newlyFound.length) library.lastSyncedAt = new Date().toISOString();
+  library.videos = allVideos;
   fs.writeFileSync(jsonPath, JSON.stringify(library, null, 2) + '\n', 'utf8');
   fs.writeFileSync(jsPath, 'window.MAHAD_LIBRARY = ' + JSON.stringify(library) + ';\n', 'utf8');
 
-  console.log(`Added ${newlyFound.length} new recording(s) to videos.json and videos.js!`);
+  console.log(`Saved ${newlyFound.length} new recording(s) and ${resolvedCount} slide ID(s) to videos.json and videos.js!`);
 }
 
 main().catch(err => {

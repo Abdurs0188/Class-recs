@@ -208,6 +208,7 @@
               <div class="player-toolbar-actions">
                 <button type="button" class="tool-btn" id="showLoginNoticeBtn" title="Sign in to eMahad">🔐 Sign In</button>
                 <button type="button" class="tool-btn" id="reloadFrameBtn" title="Reload video frame">↻ Reload</button>
+                <button type="button" class="tool-btn" id="downloadSlidesBtn" title="Download slides used in this recording">⬇ Slides</button>
                 <a class="tool-btn" id="externalLink" href="#" target="_blank" rel="noopener">↗ Original</a>
                 <button type="button" class="tool-btn accent" id="fullscreenBtn" title="Enter full screen (F)">⛶ Full screen</button>
               </div>
@@ -746,10 +747,38 @@
           </div>
           <input type="checkbox" class="apple-switch" data-setting="feedback">
         </label>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-name">Default Slides Download</span>
+            <span class="setting-desc">Format used when clicking Slides</span>
+          </div>
+          <select id="settingSlideFormat" class="setting-select" aria-label="Default slides download format">
+            <option value="ask">Ask first time</option>
+            <option value="pdf">PDF (Save as PDF)</option>
+            <option value="html">HTML Deck (.html)</option>
+          </select>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="nav-button secondary" id="resetSettingsBtn">Minimal Default</button>
         <button type="button" class="nav-button primary" data-close-modal="settingsModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="slidesFormatModal" role="dialog" aria-modal="true" aria-labelledby="slidesFormatTitle" hidden>
+    <div class="modal-card compact glass-card">
+      <div class="modal-header">
+        <h2 id="slidesFormatTitle">⬇ Download Slides</h2>
+        <button type="button" class="icon-button" data-close-modal="slidesFormatModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="settings-intro">Choose your default format for downloading class slides. This preference is saved and can be changed anytime in Settings.</p>
+        <div class="slides-choice-grid">
+          <button type="button" class="nav-button primary" id="chooseSlidesPdfBtn">📄 Save as PDF</button>
+          <button type="button" class="nav-button secondary" id="chooseSlidesHtmlBtn">🌐 HTML Deck</button>
+        </div>
       </div>
     </div>
   </div>
@@ -769,21 +798,33 @@
   <script>
     (function () {
       var KEY = 'mahad-ui-settings-v2';
-      var DEFAULTS = { 'arabic-ai': false, timer: true, stats: false, filters: false, sync: false, transcript: false, feedback: false };
+      var DEFAULTS = { 'arabic-ai': false, timer: true, stats: true, filters: false, sync: false, transcript: false, feedback: false, slideFormat: 'ask' };
       function load() {
         try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || '{}')); }
         catch (_) { return Object.assign({}, DEFAULTS); }
       }
+      function save(next) {
+        prefs = Object.assign({}, DEFAULTS, next);
+        try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (_) {}
+        apply(prefs);
+      }
       function apply(prefs) {
         Object.keys(DEFAULTS).forEach(function (k) {
+          if (k === 'slideFormat') return;
           document.body.classList.toggle('feat-' + k, !!prefs[k]);
         });
         document.querySelectorAll('.apple-switch[data-setting]').forEach(function (el) {
           el.checked = !!prefs[el.getAttribute('data-setting')];
         });
+        var fmtSel = document.getElementById('settingSlideFormat');
+        if (fmtSel) fmtSel.value = prefs.slideFormat || 'ask';
       }
       var prefs = load();
       apply(prefs);
+      window.MAHAD_UI_SETTINGS = {
+        get: function () { return Object.assign({}, prefs); },
+        set: function (patch) { save(Object.assign({}, prefs, patch)); }
+      };
 
       var modal = document.getElementById('settingsModal');
       var openBtn = document.getElementById('openSettingsBtn');
@@ -799,16 +840,20 @@
       document.querySelectorAll('.apple-switch[data-setting]').forEach(function (el) {
         el.addEventListener('change', function () {
           prefs[el.getAttribute('data-setting')] = el.checked;
-          try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (_) {}
-          apply(prefs);
+          save(prefs);
         });
       });
+      var fmtSel = document.getElementById('settingSlideFormat');
+      if (fmtSel) {
+        fmtSel.addEventListener('change', function () {
+          prefs.slideFormat = fmtSel.value || 'ask';
+          save(prefs);
+        });
+      }
       var resetBtn = document.getElementById('resetSettingsBtn');
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
-          prefs = Object.assign({}, DEFAULTS);
-          try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (_) {}
-          apply(prefs);
+          save(DEFAULTS);
         });
       }
     })();

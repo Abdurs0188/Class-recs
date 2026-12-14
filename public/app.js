@@ -1318,6 +1318,130 @@
     $('playerPlaceholder').hidden = false;
   });
 
+  // download class slides (asks format on 1st click, saves to ui settings)
+  function buildSlidesHtml(video, slides) {
+    const title = esc(`${video.category || 'Class'} — ${video.title || 'Slides'}`);
+    const pages = slides.map((s, idx) =>
+      `<section class="slide" aria-label="Slide ${idx + 1}">${s.svg}</section>`
+    ).join('\n');
+    return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>${title}</title>
+  <style>
+    @page { size: 960pt 540pt; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #111827; }
+    .slide { width: 100%; max-width: 1120px; margin: 16px auto; background: #fff; box-shadow: 0 12px 32px rgba(0,0,0,.35); overflow: hidden; }
+    .slide svg { display: block; width: 100%; height: auto; }
+    @media print {
+      html, body { background: #fff; }
+      .slide { max-width: none; width: 960pt; height: 540pt; margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .slide svg { width: 960pt; height: 540pt; }
+    }
+  </style>
+</head>
+<body>
+${pages}
+</body>
+</html>`;
+  }
+
+  async function downloadSlidesWithFormat(format) {
+    const video = videos.find(v => String(v.id) === String(selectedId));
+    if (!video) return;
+    if (!video.bbbId) {
+      showToast('Slides are not indexed for this recording yet.');
+      return;
+    }
+    const btn = $('downloadSlidesBtn');
+    const prevLabel = btn ? btn.textContent : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ Slides…';
+    }
+    try {
+      const res = await fetch(`/api/slides?bbbId=${encodeURIComponent(video.bbbId)}`);
+      const payload = await res.json();
+      if (!res.ok || !Array.isArray(payload.slides) || !payload.slides.length) {
+        showToast(payload?.error || 'No slides found for this recording.');
+        return;
+      }
+      const htmlDoc = buildSlidesHtml(video, payload.slides);
+      const slug = String(`${video.category || 'class'}-${video.date || video.id}`)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'slides';
+
+      if (format === 'html') {
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slug}-slides.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast(`Downloaded ${payload.count} slide(s) as HTML!`);
+      } else {
+        const iframe = document.createElement('iframe');
+        iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+        document.body.appendChild(iframe);
+        const doc = iframe.contentDocument || iframe.contentWindow?.document;
+        doc.open();
+        doc.write(htmlDoc);
+        doc.close();
+        setTimeout(() => {
+          try {
+            iframe.contentWindow.focus();
+            iframe.contentWindow.print();
+          } catch (_) {
+            showToast('Use Ctrl+P to save the slides as PDF.');
+          }
+          setTimeout(() => iframe.remove(), 60000);
+        }, 200);
+        showToast(`Ready to save ${payload.count} slide(s) as PDF.`);
+      }
+    } catch (_) {
+      showToast('Could not fetch slides right now.');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = prevLabel || '⬇ Slides';
+      }
+    }
+  }
+
+  function handleDownloadSlidesClick() {
+    const video = videos.find(v => String(v.id) === String(selectedId));
+    if (!video) return;
+    if (!video.bbbId) {
+      showToast('Slides are not indexed for this recording yet.');
+      return;
+    }
+    const fmt = window.MAHAD_UI_SETTINGS?.get()?.slideFormat || 'ask';
+    if (fmt === 'pdf' || fmt === 'html') {
+      downloadSlidesWithFormat(fmt);
+      return;
+    }
+    openModal('slidesFormatModal');
+  }
+
+  $('downloadSlidesBtn')?.addEventListener('click', handleDownloadSlidesClick);
+  $('chooseSlidesPdfBtn')?.addEventListener('click', () => {
+    window.MAHAD_UI_SETTINGS?.set({ slideFormat: 'pdf' });
+    closeModal('slidesFormatModal');
+    downloadSlidesWithFormat('pdf');
+  });
+  $('chooseSlidesHtmlBtn')?.addEventListener('click', () => {
+    window.MAHAD_UI_SETTINGS?.set({ slideFormat: 'html' });
+    closeModal('slidesFormatModal');
+    downloadSlidesWithFormat('html');
+  });
+
   $('openShortcutsBtn').addEventListener('click', () => openModal('shortcutsModal'));
   document.addEventListener('keydown', e => {
     const inField = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
