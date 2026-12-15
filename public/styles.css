@@ -3624,3 +3624,19 @@ html.theme-transitioning .modal-card {
   align-items: center;
   gap: 8px;
 }
+
+.portal-link-pill {
+  height: 30px;
+  min-height: 30px;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  text-decoration: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  .portal-link-pill {
+    font-size: 10.5px !important;
+    padding: 0 9px !important;
+  }
+}
