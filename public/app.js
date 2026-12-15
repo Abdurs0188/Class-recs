@@ -359,6 +359,7 @@
     `;
     const stateEl = btn.querySelector('.item-state');
     if (stateEl) {
+      stateEl.setAttribute('data-tour', 'recording-complete');
       stateEl.setAttribute('aria-label', isCompleted ? 'Mark as unwatched' : 'Mark as completed');
       stateEl.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1012,9 +1013,7 @@
     }
   }
 
-  if (!meta.loginNeverAsk && meta.loginDismissedDate !== todayKey()) {
-    loginNotice.hidden = false;
-  }
+  // sign-in modal stays closed on initial load; users can open it via the Sign In button
 
   $('openEmahadPopupBtn')?.addEventListener('click', () => {
     const w = 480, h = 660;

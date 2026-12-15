@@ -105,7 +105,7 @@
       </div>
 
       <!-- subject pills -->
-      <nav class="subject-tabs" id="subjectTabs" aria-label="Choose a class"></nav>
+      <nav class="subject-tabs" id="subjectTabs" data-tour="subjects" aria-label="Choose a class"></nav>
 
       <!-- playlist bar (queues mode) -->
       <div class="playlist-bar" id="playlistBar" hidden>
@@ -159,7 +159,7 @@
           </button>
 
           <button type="button" class="icon-button" id="openShortcutsBtn" data-feature="feedback" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
-          <button type="button" class="icon-button" id="openSettingsBtn" title="Customize interface &amp; features" aria-label="Settings">⚙</button>
+          <button type="button" class="icon-button" id="openSettingsBtn" data-tour="settings" title="Customize interface &amp; features" aria-label="Settings">⚙</button>
         </div>
       </header>
 
@@ -206,9 +206,9 @@
                 <span id="playerFooterTitle">Selected lesson</span>
               </div>
               <div class="player-toolbar-actions">
-                <button type="button" class="tool-btn" id="showLoginNoticeBtn" title="Sign in to eMahad">🔐 Sign In</button>
+                <button type="button" class="tool-btn" id="showLoginNoticeBtn" data-tour="sign-in" title="Sign in to eMahad">🔐 Sign In</button>
                 <button type="button" class="tool-btn" id="reloadFrameBtn" title="Reload video frame">↻ Reload</button>
-                <button type="button" class="tool-btn" id="downloadSlidesBtn" title="Download slides used in this recording">⬇ Slides</button>
+                <button type="button" class="tool-btn" id="downloadSlidesBtn" data-tour="download-slides" title="Download slides used in this recording">⬇ Slides</button>
                 <a class="tool-btn" id="externalLink" href="#" target="_blank" rel="noopener">↗ Original</a>
                 <button type="button" class="tool-btn accent" id="fullscreenBtn" title="Enter full screen (F)">⛶ Full screen</button>
               </div>
@@ -690,6 +690,9 @@
         <button type="button" class="icon-button" data-close-modal="settingsModal" aria-label="Close">✕</button>
       </div>
       <div class="modal-body settings-list">
+        <div class="settings-tour-top">
+          <button type="button" class="tour-settings-btn" id="takeTourBtn">✨ Take Tour</button>
+        </div>
         <p class="settings-intro">Keep your workspace minimal, or enable extra study tools below.</p>
 
         <label class="setting-row">
@@ -785,7 +788,7 @@
 
   <footer class="site-footer">
     <span>If you encounter any issues, please contact Abdurrahmaan Shaikh.</span>
-    <button type="button" class="footer-feedback-btn" id="footerFeedbackBtn">💬 Send Feedback</button>
+    <button type="button" class="footer-feedback-btn" id="footerFeedbackBtn" data-tour="feedback">💬 Send Feedback</button>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -795,6 +798,7 @@
   <script src="app.js"></script>
   <script src="arabic-study.js"></script>
   <script src="transcriber.js"></script>
+  <script src="tour.js"></script>
   <script>
     (function () {
       var KEY = 'mahad-ui-settings-v2';
