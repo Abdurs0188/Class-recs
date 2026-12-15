@@ -3618,3 +3618,9 @@ html.theme-transitioning .modal-card {
   font-size: 0.85rem;
   padding: 2px 6px;
 }
+
+.settings-title-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

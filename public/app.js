@@ -367,7 +367,7 @@
         if (next) {
           completed[video.id] = true;
           touchStudyStreak();
-          showToast('Marked completed ✓');
+          showToast('Marked completed ✓ — one step closer!');
         } else {
           delete completed[video.id];
         }
@@ -396,7 +396,7 @@
     if (!items.length) {
       host.innerHTML = activeGroupMode === 'playlists'
         ? '<div class="empty-list">This study queue is empty. Click <strong>+ Queue</strong> on any lesson to add recordings here.</div>'
-        : '<div class="empty-list">No recordings match your current filter or search.</div>';
+        : '<div class="empty-list">No recordings match — even a missing harakah isn\'t this hidden.</div>';
     } else if (activeGroupMode === 'topic') {
       const groups = new Map();
       items.forEach(v => {
