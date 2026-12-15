@@ -3458,3 +3458,163 @@ html.theme-transitioning .modal-card {
 :root[data-theme="light"] .glass-select-option.active {
   color: #0052b4;
 }
+
+
+/* remove leftover flat sidebar divider lines & make Arabic AI Study Studio rounded liquid glass */
+.brand-row,
+.sidebar-summary,
+.search-block {
+  border-bottom: none !important;
+}
+
+.study-studio {
+  border-radius: 22px !important;
+  margin: 12px 12px 12px 0;
+  height: calc(100vh - 82px) !important;
+  top: 66px !important;
+  border: 1px solid rgba(147, 197, 253, 0.24) !important;
+  background: rgba(14, 20, 36, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 20px 44px rgba(0, 0, 0, 0.38) !important;
+  overflow: hidden;
+}
+:root[data-theme="light"] .study-studio {
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 18px 40px rgba(15, 23, 42, 0.12) !important;
+}
+.study-studio .studio-header,
+.study-studio .studio-tabs,
+.study-studio .studio-input-bar {
+  background: transparent;
+}
+
+/* changelog button, modal & update toast */
+.settings-tour-top {
+  flex-direction: column;
+  gap: 8px;
+}
+.changelog-settings-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(147, 197, 253, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+:root[data-theme="light"] .changelog-settings-btn {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+.changelog-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #3898ff;
+  box-shadow: 0 0 8px rgba(56, 152, 255, 0.8);
+}
+.changelog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 58vh;
+  overflow-y: auto;
+}
+.changelog-entry {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(147, 197, 253, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+}
+.changelog-entry.is-latest {
+  border-color: rgba(56, 152, 255, 0.42);
+  background: rgba(56, 152, 255, 0.10);
+}
+:root[data-theme="light"] .changelog-entry {
+  border-color: rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.62);
+}
+:root[data-theme="light"] .changelog-entry.is-latest {
+  border-color: rgba(0, 122, 255, 0.28);
+  background: rgba(219, 234, 254, 0.56);
+}
+.changelog-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.changelog-ver {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(56, 152, 255, 0.22);
+  color: #93c5fd;
+}
+:root[data-theme="light"] .changelog-ver {
+  background: rgba(0, 122, 255, 0.14);
+  color: #0052b4;
+}
+.changelog-date {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+.changelog-entry-title {
+  margin: 4px 0 6px;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.changelog-items {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.update-banner-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9400;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  border-radius: 9999px;
+  background: rgba(14, 20, 36, 0.84);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(147, 197, 253, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 14px 32px rgba(0, 0, 0, 0.4);
+  color: #f8fafc;
+  font-size: 0.83rem;
+  animation: appleModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+:root[data-theme="light"] .update-banner-toast {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(255, 255, 255, 0.94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 14px 32px rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+.update-banner-btn {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: linear-gradient(180deg, #2b8eff 0%, #0a74e6 100%);
+  color: #fff;
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.update-banner-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 2px 6px;
+}

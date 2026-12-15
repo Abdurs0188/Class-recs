@@ -1015,7 +1015,7 @@
 
   // sign-in modal stays closed on initial load; users can open it via the Sign In button
 
-  $('openEmahadPopupBtn')?.addEventListener('click', () => {
+  function openEmahadPopup() {
     const w = 480, h = 660;
     const left = Math.max(0, Math.round((window.screen.width - w) / 2));
     const top = Math.max(0, Math.round((window.screen.height - h) / 2));
@@ -1025,6 +1025,7 @@
       `width=${w},height=${h},left=${left},top=${top},menubar=no,toolbar=no,location=yes,status=no,resizable=yes,scrollbars=yes`
     );
     if (!popup || popup.closed) {
+      loginNotice.hidden = false;
       loginPopupStatus.classList.add('waiting');
       loginPopupStatus.innerHTML =
         'Your browser blocked the popup window. Use the <strong>Open login in a new tab ↗</strong> link below, sign in, then click <strong>Continue to videos</strong>.';
@@ -1042,7 +1043,9 @@
         finishLoginFlow(true);
       }
     }, 500);
-  });
+  }
+
+  $('openEmahadPopupBtn')?.addEventListener('click', openEmahadPopup);
 
   $('directEmahadLoginLink')?.addEventListener('click', () => {
     loginPopupStatus.classList.add('waiting');
@@ -1050,11 +1053,7 @@
   });
 
   $('loginContinue').addEventListener('click', () => { clearInterval(loginPopupPoll); finishLoginFlow(false); });
-  $('showLoginNoticeBtn').addEventListener('click', () => {
-    loginPopupStatus.classList.remove('waiting');
-    loginPopupStatus.textContent = 'A popup window will appear for login. Once you sign in and close it, your video will load automatically.';
-    loginNotice.hidden = false;
-  });
+  $('showLoginNoticeBtn').addEventListener('click', openEmahadPopup);
 
   // light / dark theme toggle
   const themeKey = 'mahad-theme-v1';
